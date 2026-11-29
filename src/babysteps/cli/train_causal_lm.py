@@ -23,6 +23,7 @@ from accelerate import Accelerator
 from transformers import AutoTokenizer
 from transformers import get_cosine_schedule_with_warmup
 
+from babysteps.training.learnability import LearnabilityWeighting
 from babysteps.data.token_chunks import build_token_chunk_loader
 from babysteps.data.token_shards import build_token_shard_loader
 from babysteps.evaluation.blimp_likelihood import read_blimp_items
@@ -1438,6 +1439,18 @@ def main() -> None:
             scheduler,
         )
 
+    learnability = LearnabilityWeighting.from_config(config.get("learnability_weighting"))
+    if accelerator.is_main_process:
+        if learnability is None:
+            print("Learnability weighting: disabled", flush=True)
+        else:
+            print(
+                "Learnability weighting: "
+                f"keep quantiles [{learnability.low_quantile}, {learnability.high_quantile}] "
+                f"min_weight={learnability.min_weight} start_step={learnability.start_step}",
+                flush=True,
+            )
+
     train_causal_lm(
         model=model,
         tokenizer=tokenizer,
@@ -1459,6 +1472,7 @@ def main() -> None:
         profile_optimizer_steps=bool(logging_config.get("profile_optimizer_steps", False)),
         nextlat_dynamics=nextlat_dynamics,
         nextlat_config=nextlat_config,
+        learnability=learnability,
         nextlat_bos_token_id=(
             None if tokenizer.bos_token_id is None else int(tokenizer.bos_token_id)
         ),

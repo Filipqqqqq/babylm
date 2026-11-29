@@ -48,6 +48,10 @@ from babysteps.evaluation.ewok_context_sensitivity import (
     evaluate_ewok_context_sensitivity,
 )
 from babysteps.training.branch_scoring import BranchScoreReduction
+from babysteps.training.learnability import (
+    LearnabilityWeighting,
+    learnability_weighted_causal_loss,
+)
 from babysteps.training.moe import compute_moe_router_losses, moe_settings_from_model
 from babysteps.training.nextlat import (
     LatentDynamicsMLP,
@@ -330,6 +334,7 @@ def train_causal_lm(
     profile_optimizer_steps: bool = False,
     nextlat_dynamics: LatentDynamicsMLP | None = None,
     nextlat_config: NextLatConfig | None = None,
+    learnability: LearnabilityWeighting | None = None,
     nextlat_bos_token_id: int | None = None,
     nextlat_eos_token_id: int | None = None,
     spatial_auxiliary_sampler: SpatialAuxiliarySampler | None = None,
@@ -1211,28 +1216,30 @@ def train_causal_lm(
                                 attention_mask=attention_mask,
                             )
                             total_loss = total_loss + moe_result.weighted_loss
-                    elif moe_settings is not None:
-                        outputs = model(input_ids=input_ids, attention_mask=attention_mask)
-                        loss, token_count = compute_causal_lm_loss_from_logits(
-                            logits=outputs.logits,
-                            labels=labels,
-                            loss_mask=loss_mask,
-                        )
-                        moe_result = compute_moe_router_losses(
-                            outputs,
-                            moe_settings,
-                            attention_mask=attention_mask,
-                        )
-                        total_loss = loss + moe_result.weighted_loss
                     else:
-                        loss, token_count = compute_causal_lm_loss(
-                            model,
-                            input_ids=input_ids,
-                            labels=labels,
-                            loss_mask=loss_mask,
-                            attention_mask=attention_mask,
-                        )
-                        total_loss = loss
+                        outputs = model(input_ids=input_ids, attention_mask=attention_mask)
+                        if learnability is not None and learnability.is_active(global_step):
+                            # Backpropagate the weighted loss, but keep logging plain CE.
+                            total_loss, loss, token_count = learnability_weighted_causal_loss(
+                                logits=outputs.logits,
+                                labels=labels,
+                                loss_mask=loss_mask,
+                                weighting=learnability,
+                            )
+                        else:
+                            loss, token_count = compute_causal_lm_loss_from_logits(
+                                logits=outputs.logits,
+                                labels=labels,
+                                loss_mask=loss_mask,
+                            )
+                            total_loss = loss
+                        if moe_settings is not None:
+                            moe_result = compute_moe_router_losses(
+                                outputs,
+                                moe_settings,
+                                attention_mask=attention_mask,
+                            )
+                            total_loss = total_loss + moe_result.weighted_loss
                 accelerator.backward(total_loss)
 
                 should_apply_spatial_auxiliary = (

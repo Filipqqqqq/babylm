@@ -18,6 +18,7 @@ import torch
 from accelerate import Accelerator
 from transformers import AutoTokenizer, get_cosine_schedule_with_warmup
 
+from babysteps.training.learnability import LearnabilityWeighting
 from babysteps.analysis.loss_dynamics import DEFAULT_LOSS_KEYS
 from babysteps.cli.train_causal_lm import (
     apply_config_overrides,
@@ -1190,6 +1191,18 @@ def main() -> None:
             scheduler,
         )
 
+    learnability = LearnabilityWeighting.from_config(config.get("learnability_weighting"))
+    if accelerator.is_main_process:
+        if learnability is None:
+            print("Learnability weighting: disabled", flush=True)
+        else:
+            print(
+                "Learnability weighting: "
+                f"keep quantiles [{learnability.low_quantile}, {learnability.high_quantile}] "
+                f"min_weight={learnability.min_weight} start_step={learnability.start_step}",
+                flush=True,
+            )
+
     train_hybrid_lm(
         model=model,
         tokenizer=tokenizer,
@@ -1225,6 +1238,7 @@ def main() -> None:
         benchmark_eval_mode=benchmark_eval_mode,
         nextlat_dynamics=nextlat_dynamics,
         nextlat_config=nextlat_config,
+        learnability=learnability,
         nextlat_bos_token_id=first_token_id(tokenizer, "bos_token_id", "cls_token_id"),
         nextlat_eos_token_id=first_token_id(tokenizer, "eos_token_id", "sep_token_id"),
         nextlat_apply_on=nextlat_apply_on,

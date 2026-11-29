@@ -32,6 +32,11 @@ from babysteps.data.hybrid_packing import (
 )
 from babysteps.models.causal_lm import DEFAULT_GPT_BERT_REPO
 from babysteps.training.branch_scoring import BranchScoreReduction
+from babysteps.training.learnability import (
+    LearnabilityWeighting,
+    learnability_weights,
+    weighted_token_mean,
+)
 from babysteps.training.causal_lm_loop import (
     normalize_benchmark_eval_mode,
     save_json_atomic,
@@ -345,6 +350,7 @@ def compute_gpt_bert_loss(
     labels: torch.Tensor,
     attention_mask: torch.Tensor,
     z_loss: float,
+    learnability: LearnabilityWeighting | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Compute selected-token cross-entropy plus optional z-loss."""
 
@@ -353,6 +359,7 @@ def compute_gpt_bert_loss(
         logits=outputs.logits,
         labels=labels,
         z_loss=z_loss,
+        learnability=learnability,
     )
 
 
@@ -361,8 +368,13 @@ def compute_gpt_bert_loss_from_logits(
     logits: torch.Tensor,
     labels: torch.Tensor,
     z_loss: float,
+    learnability: LearnabilityWeighting | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    """Compute selected-token cross-entropy from precomputed GPT-BERT logits."""
+    """Compute selected-token cross-entropy from precomputed GPT-BERT logits.
+
+    With ``learnability`` set, the backpropagated loss uses learnability
+    weights over the selected targets; the returned ``ce_loss`` stays plain CE.
+    """
 
     vocab_size = logits.size(-1)
     flat_logits = logits.reshape(-1, vocab_size)
@@ -375,9 +387,15 @@ def compute_gpt_bert_loss_from_logits(
 
     selected_logits = flat_logits[valid]
     selected_labels = flat_labels[valid]
-    ce_loss = F.cross_entropy(selected_logits, selected_labels)
+    if learnability is None:
+        ce_loss = F.cross_entropy(selected_logits, selected_labels)
+        train_ce = ce_loss
+    else:
+        token_losses = F.cross_entropy(selected_logits, selected_labels, reduction="none")
+        ce_loss = token_losses.mean()
+        train_ce = weighted_token_mean(token_losses, learnability_weights(token_losses, learnability))
     z = torch.logsumexp(selected_logits, dim=-1)
-    total_loss = ce_loss + float(z_loss) * (z**2).mean()
+    total_loss = train_ce + float(z_loss) * (z**2).mean()
     return total_loss, ce_loss.detach(), token_count.detach()
 
 
@@ -739,6 +757,7 @@ def train_hybrid_lm(
     benchmark_eval_mode: str = "scheduled",
     nextlat_dynamics: LatentDynamicsMLP | None = None,
     nextlat_config: NextLatConfig | None = None,
+    learnability: LearnabilityWeighting | None = None,
     nextlat_bos_token_id: int | None = None,
     nextlat_eos_token_id: int | None = None,
     nextlat_apply_on: str = "causal",
@@ -1580,6 +1599,12 @@ def train_hybrid_lm(
                             set_gpt_bert_is_causal(model, True)
 
                         should_apply_nextlat = nextlat_enabled and objective == nextlat_apply_on
+                        active_learnability = (
+                            learnability
+                            if learnability is not None
+                            and learnability.is_active(global_update_step)
+                            else None
+                        )
                         if should_apply_nextlat:
                             outputs = model(
                                 input_ids=batch_input_ids,
@@ -1591,6 +1616,7 @@ def train_hybrid_lm(
                                 logits=outputs.logits,
                                 labels=labels,
                                 z_loss=z_loss,
+                                learnability=active_learnability,
                             )
                             if outputs.hidden_states is None:
                                 raise RuntimeError(
@@ -1625,6 +1651,7 @@ def train_hybrid_lm(
                                 labels=labels,
                                 attention_mask=micro_attention_mask,
                                 z_loss=z_loss,
+                                learnability=active_learnability,
                             )
 
                     accelerator.backward(loss / len(objective_plan))
