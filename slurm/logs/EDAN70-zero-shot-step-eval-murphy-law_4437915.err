@@ -1,0 +1,7 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) SoftwareTree/Milan
+/var/spool/slurm/slurmd/job4437915/slurm_script: line 15: .venv/bin/activate: No such file or directory
+/var/spool/slurm/slurmd/job4437915/slurm_script: line 20: cd: external/babylm-eval/strict: No such file or directory
+bash: scripts/eval_zero_shot.sh: No such file or directory

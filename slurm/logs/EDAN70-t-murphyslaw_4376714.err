@@ -1,0 +1,5 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) SoftwareTree/Milan
+python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory

@@ -1,12 +1,12 @@
 #!/bin/bash
 #SBATCH -A lu2025-7-98
-#SBATCH -p gpua40i
+#SBATCH -p gpua40i, gpu100i
 #SBATCH --gres=gpu:1
-#SBATCH -t 10:00:00
-#SBATCH -J murphyslaw-seed42
+#SBATCH -t 6:00:00
+#SBATCH -J EDAN70-t-murphyslaw
 #SBATCH -o logs/%x_%j.out
 #SBATCH -e logs/%x_%j.err
-#SBATCH --mail-user=filip.svensson2001@gmail.com
+#SBATCH --mail-user=ba3187ho-s@student.lu.se
 #SBATCH --mail-type=FAIL,END
 
 module purge
@@ -14,6 +14,7 @@ module load GCCcore/13.3.0 Python/3.12.3
 cd ~/babylm
 source .venv/bin/activate
 export HF_HUB_OFFLINE=1
+export PYTHONUNBUFFERED=1
 
 nvidia-smi
 python scripts/train/train_hybrid_lm.py \

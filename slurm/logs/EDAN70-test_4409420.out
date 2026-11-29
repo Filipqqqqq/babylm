@@ -1,0 +1,42 @@
+Fri Nov 27 13:19:59 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     Off |   00000000:4B:00.0 Off |                    0 |
+|  0%   65C    P0             98W /  300W |      58MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1535      G   /usr/libexec/Xorg                        48MiB |
++-----------------------------------------------------------------------------------------+
+2.15.0+cu132 True NVIDIA A40
+Output dir: /home/trungh/babylm-baby-steps-runs/training/cluster_test
+Words/token conversion: words_per_token=0.615646
+Model architecture: gpt_bert
+Model parameters: 33,046,084
+Train shard blocks: 64
+Val shard blocks: 8
+Optimizer: adamuon
+Muon hidden matrix tensors: 60
+Auxiliary AdamW tensors: 67
+Muon split-QKV tensors: 0
+Muon batch same-shape updates: False
+Training schedule estimate: updates_per_epoch=64, total_update_steps=30, tokens/update~=16,384
+Training step cap: configured=30, epoch-derived upper bound=640
+Sequence-length curriculum: seq_len=128 through 60%, seq_len=256 through 80%, seq_len=512 through 100%
+Word-progress estimate: words/update~=10,086.7
+Validation loss eval estimate: 0 evals
+Hybrid batching: packing=continuous objective_granularity=update objective_cycle_start=causal
+Tail averaging enabled: start_step=25 every_steps=10 artifact=final
+Hybrid epoch 1 train_loss=5.8836 train_ce_loss=5.8754
+[epoch 0010 final] val_causal_loss=6.4368 val_mntp_loss=7.0969
+Saved tail-averaged checkpoint: snapshots=1 fraction=0.2 name=final
