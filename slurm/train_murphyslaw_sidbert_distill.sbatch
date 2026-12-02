@@ -1,8 +1,8 @@
 #!/bin/bash
-#SBATCH -A lu2025-7-98
+#SBATCH -A lu2026-7-142
 #SBATCH -p gpua40i
 #SBATCH --gres=gpu:1
-#SBATCH -t 16:00:00                                     
+#SBATCH -t 10:00:00                                     
 #SBATCH -J EDAN70-t-murphyslaw-sidbert-distill          
 #SBATCH -o logs/%x_%j.out
 #SBATCH -e logs/%x_%j.err

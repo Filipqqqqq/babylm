@@ -1,0 +1,45 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) SoftwareTree/Milan
+`torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "/home/trungh/babylm/scripts/train/train_hybrid_lm.py", line 20, in <module>
+    main()
+  File "/home/trungh/babylm/src/babysteps/cli/train_hybrid_lm.py", line 934, in main
+    distillation_teacher = AutoModelForMaskedLM.from_pretrained(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trungh/babylm/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 549, in from_pretrained
+    config, kwargs = AutoConfig.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trungh/babylm/.venv/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 1350, in from_pretrained
+    return config_class.from_pretrained(pretrained_model_name_or_path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trungh/babylm/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 640, in from_pretrained
+    return cls.from_dict(config_dict, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trungh/babylm/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 839, in from_dict
+    logger.info(f"Model config {config}")
+                               ^^^^^^^^
+  File "/home/trungh/.cache/huggingface/modules/transformers_modules/sidbert_hyphen_100m/configuration_gpt_bert.py", line 38, in __repr__
+    return str(self.to_json_string())
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trungh/.cache/huggingface/modules/transformers_modules/sidbert_hyphen_100m/configuration_gpt_bert.py", line 47, in to_json_string
+    return json.dumps(self.to_dict(), indent=2, sort_keys=True) + "\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sw/easybuild_milan/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/sw/easybuild_milan/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/sw/easybuild_milan/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/sw/easybuild_milan/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/sw/easybuild_milan/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/sw/easybuild_milan/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type dtype is not JSON serializable
