@@ -790,6 +790,9 @@ def train_hybrid_lm(
     loss_dynamics_loss_keys: tuple[str, ...] = DEFAULT_LOSS_KEYS,
     loss_dynamics_run_name: str | None = None,
     words_per_token: float | None = None,
+    distillation_teacher: torch.nn.Module | None = None,
+    kd_alpha: float = 0.5,
+    kd_temperature: float = 2.0,
 ) -> list[dict[str, Any]]:
     """Train GPT-BERT with a configurable CLM/MNTP hybrid objective."""
 
@@ -1617,7 +1620,38 @@ def train_hybrid_lm(
                             weighted_nextlat_kl_loss = (
                                 batch_nextlat_kl_weight * nextlat_result.kl_loss
                             )
-                            loss = loss + weighted_nextlat_loss + weighted_nextlat_kl_loss
+                            loss = loss + weighted_nextlat_loss + weighted_nextlat_kl_loss                        
+                        elif distillation_teacher is not None:
+                            outputs = model(
+                                input_ids=batch_input_ids,
+                                attention_mask=micro_attention_mask,
+                                return_dict=True,
+                            )
+                            loss, ce_loss, target_tokens = compute_gpt_bert_loss_from_logits(
+                                logits=outputs.logits,
+                                labels=labels,
+                                z_loss=z_loss,
+                            )
+                            with torch.no_grad():
+                                distillation_teacher.model.is_causal = objective == "causal"
+                                teacher_logits = distillation_teacher(
+                                    input_ids=batch_input_ids,
+                                    attention_mask=micro_attention_mask,
+                                    return_dict=True,
+                                ).logits
+                            valid = labels.reshape(-1) != -100
+                            if valid.any():
+                                T = kd_temperature
+                                vocab = outputs.logits.size(-1)
+                                s_logits = outputs.logits.reshape(-1, vocab)[valid].float() / T
+                                t_logits = teacher_logits.reshape(-1, vocab)[valid].float() / T
+                                kd_loss = F.kl_div(
+                                    F.log_softmax(s_logits, dim=-1),
+                                    F.log_softmax(t_logits, dim=-1),
+                                    log_target=True,
+                                    reduction="batchmean",
+                                ) * (T * T)
+                                loss = (1.0 - kd_alpha) * loss + kd_alpha * kd_loss
                         else:
                             loss, ce_loss, target_tokens = compute_gpt_bert_loss(
                                 model,

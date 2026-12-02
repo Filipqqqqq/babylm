@@ -926,6 +926,18 @@ def main() -> None:
             )
 
     model = build_causal_lm_model(config, tokenizer)
+    kd_config = config.get("distillation") or {}
+    distillation_teacher = None
+    if kd_config.get("teacher_path"):
+        from transformers import AutoModelForMaskedLM
+
+        distillation_teacher = AutoModelForMaskedLM.from_pretrained(
+            str(resolve_path(kd_config["teacher_path"])),
+            trust_remote_code=True,
+            torch_dtype=torch.bfloat16,
+        ).to(accelerator.device).eval()
+        distillation_teacher.requires_grad_(False)
+        print(f"Distillation teacher loaded: {kd_config['teacher_path']}", flush=True)
     nextlat_dynamics = None
     if nextlat_config.enabled:
         nextlat_dynamics = LatentDynamicsMLP(
@@ -1270,6 +1282,9 @@ def main() -> None:
         loss_dynamics_loss_keys=loss_dynamics_loss_keys,
         loss_dynamics_run_name=str(run_config.get("name", "")),
         words_per_token=words_per_token,
+        distillation_teacher=distillation_teacher,
+        kd_alpha=float(kd_config.get("alpha", 0.5)),
+        kd_temperature=float(kd_config.get("temperature", 2.0)),
     )
 
 
