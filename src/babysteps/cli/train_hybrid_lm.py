@@ -934,8 +934,10 @@ def main() -> None:
         distillation_teacher = AutoModelForMaskedLM.from_pretrained(
             str(resolve_path(kd_config["teacher_path"])),
             trust_remote_code=True,
-            torch_dtype=torch.bfloat16,
-        ).to(accelerator.device).eval()
+        )
+        distillation_teacher = distillation_teacher.to(
+            device=accelerator.device, dtype=torch.bfloat16
+        ).eval()
         distillation_teacher.requires_grad_(False)
         print(f"Distillation teacher loaded: {kd_config['teacher_path']}", flush=True)
     nextlat_dynamics = None
