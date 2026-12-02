@@ -1,0 +1,202 @@
+mntp
+1.0	71.94
+
+TEMPERATURE: 1.00
+
+### FIELD ACCURACY
+syntax: 67.91
+morphology: 83.88
+semantics: 63.31
+syntax/semantics: 69.64
+
+### UID ACCURACY
+wh_questions_object_gap: 72.64
+irregular_plural_subject_verb_agreement_1: 79.10
+matrix_question_npi_licensor_present: 45.32
+existential_there_object_raising: 69.33
+wh_vs_that_no_gap_long_distance: 94.06
+wh_questions_subject_gap: 79.51
+animate_subject_passive: 63.91
+ellipsis_n_bar_1: 80.30
+determiner_noun_agreement_with_adj_irregular_2: 85.12
+regular_plural_subject_verb_agreement_2: 82.86
+anaphor_gender_agreement: 88.05
+principle_A_domain_3: 51.12
+passive_2: 69.99
+left_branch_island_simple_question: 82.75
+superlative_quantifiers_2: 79.51
+coordinate_structure_constraint_object_extraction: 83.14
+principle_A_c_command: 61.42
+sentential_negation_npi_licensor_present: 99.46
+sentential_negation_npi_scope: 81.63
+determiner_noun_agreement_irregular_1: 81.79
+determiner_noun_agreement_2: 99.46
+principle_A_case_2: 92.79
+wh_vs_that_with_gap: 66.27
+anaphor_number_agreement: 93.98
+principle_A_domain_1: 94.42
+tough_vs_raising_1: 35.65
+npi_present_2: 41.47
+irregular_past_participle_verbs: 88.32
+complex_NP_island: 28.49
+regular_plural_subject_verb_agreement_1: 86.18
+only_npi_scope: 68.58
+wh_island: 54.58
+wh_vs_that_no_gap: 94.19
+left_branch_island_echo_question: 34.95
+determiner_noun_agreement_1: 92.79
+irregular_past_participle_adjectives: 86.89
+principle_A_case_1: 100.00
+wh_vs_that_with_gap_long_distance: 28.68
+determiner_noun_agreement_with_adjective_1: 93.68
+transitive: 70.51
+ellipsis_n_bar_2: 97.22
+inchoative: 63.27
+existential_there_subject_raising: 77.06
+tough_vs_raising_2: 79.57
+drop_argument: 68.80
+animate_subject_trans: 75.84
+existential_there_quantifiers_2: 25.58
+wh_questions_subject_gap_long_distance: 82.61
+determiner_noun_agreement_irregular_2: 85.98
+existential_there_quantifiers_1: 98.92
+npi_present_1: 26.95
+irregular_plural_subject_verb_agreement_2: 81.95
+intransitive: 66.01
+coordinate_structure_constraint_complex_left_branch: 50.22
+expletive_it_object_raising: 68.77
+principle_A_domain_2: 51.48
+only_npi_licensor_present: 76.08
+superlative_quantifiers_1: 74.06
+causative: 73.35
+determiner_noun_agreement_with_adj_2: 97.45
+distractor_agreement_relative_clause: 39.15
+passive_1: 67.38
+distractor_agreement_relational_noun: 51.78
+adjunct_island: 76.40
+principle_A_reconstruction: 46.74
+determiner_noun_agreement_with_adj_irregular_1: 86.91
+sentential_subject_island: 47.35
+
+### LINGUISTICS_TERM ACCURACY
+filler_gap_dependency: 73.64
+subject_verb_agreement: 70.64
+npi_licensing: 62.53
+control_raising: 65.71
+s-selection: 69.97
+ellipsis: 88.90
+determiner_noun_agreement: 90.98
+anaphor_agreement: 90.96
+binding: 70.80
+argument_structure: 68.46
+island_effects: 57.61
+quantifiers: 69.94
+irregular_forms: 87.60
+
+### AVERAGE ACCURACY
+71.94
+
+1.0	60.51
+
+TEMPERATURE: 1.00
+
+### FIELD ACCURACY
+supplement: 74.01
+
+### UID ACCURACY
+hypernym: 50.12
+qa_congruence_easy: 60.94
+subject_aux_inversion: 81.23
+qa_congruence_tricky: 42.42
+turn_taking: 67.86
+
+### LINGUISTICS_TERM ACCURACY
+supplement: 74.01
+
+### AVERAGE ACCURACY
+60.51
+
+1.0	50.47
+
+TEMPERATURE: 1.00
+
+### UID ACCURACY
+social-interactions: 49.66
+material-dynamics: 52.99
+physical-relations: 52.20
+social-relations: 51.03
+physical-dynamics: 41.67
+physical-interactions: 50.72
+material-properties: 43.53
+social-properties: 61.28
+agent-properties: 50.05
+quantitative-properties: 56.37
+spatial-relations: 45.71
+
+### CONTEXT_TYPE ACCURACY
+direct: 50.66
+indirect: 51.20
+
+### CONTEXT_CONTRAST ACCURACY
+antonym: 51.42
+variable swap: 50.39
+other: 50.00
+material: 52.50
+negation: 42.11
+active-passive: 43.33
+variable_swap: 50.00
+game: 55.00
+number: 66.25
+
+### TARGET_CONTRAST ACCURACY
+concept swap: 51.12
+variable swap: 50.80
+
+### AVERAGE ACCURACY
+50.47
+
+1.0	20.92
+
+TEMPERATURE: 1.00
+
+### UID ACCURACY
+ambiref_0_ops: 15.75
+ambiref_1_ops: 13.55
+ambiref_2_ops: 21.31
+ambiref_3_ops: 24.94
+ambiref_4_ops: 28.57
+ambiref_5_ops: 29.27
+regular_0_ops: 18.96
+regular_1_ops: 19.32
+regular_2_ops: 17.53
+regular_3_ops: 20.71
+regular_4_ops: 25.00
+regular_5_ops: 19.15
+move_contents_0_ops: 20.74
+move_contents_1_ops: 15.33
+move_contents_2_ops: 16.29
+move_contents_3_ops: 20.44
+move_contents_4_ops: 18.70
+move_contents_5_ops: 31.03
+regular: 20.11
+ambiref: 22.23
+move_contents: 20.42
+
+### AVERAGE ACCURACY
+20.92
+
+1.0	52.78
+
+TEMPERATURE: 1.00
+
+### UID ACCURACY
+wugs: 54.71
+wugs_dist_in_between: 48.80
+base: 55.66
+wugs_dist_before: 51.94
+
+### AVERAGE ACCURACY
+52.78
+
+EYE TRACKING SCORE: 10.82
+SELF-PACED READING SCORE: 4.91

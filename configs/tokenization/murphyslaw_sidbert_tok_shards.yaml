@@ -1,0 +1,22 @@
+name: murphyslaw_sidbert_tok_shards
+
+dataset:
+  name: BabyLM-community/BabyLM-2026-Strict-Small
+  config: default
+  split: train
+  text_field: text
+  streaming: true
+
+tokenizer:
+  kind: pretrained
+  source: /home/trungh/teachers/sidbert-100m
+  trust_remote_code: true
+  model_max_length: 512
+  output_dir: /home/trungh/babylm-baby-steps-cache/tokenizers/sidbert_tok
+
+shards:
+  output_dir: /home/trungh/babylm-baby-steps-cache/token_shards/strict_small_sidbert_tok
+  shard_tokens: 1000000
+  val_shards: 1
+  batch_docs: 512
+  max_shards:
