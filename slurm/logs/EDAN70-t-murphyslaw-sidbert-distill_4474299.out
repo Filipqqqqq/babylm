@@ -1,0 +1,275 @@
+Thu Dec  3 03:04:18 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     Off |   00000000:4B:00.0 Off |                    0 |
+|  0%   58C    P0             88W /  300W |      59MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1531      G   /usr/libexec/Xorg                        48MiB |
++-----------------------------------------------------------------------------------------+
+Output dir: /home/trungh/babylm-baby-steps-runs/training/murphyslaw_sidbert_distill_seed42
+Words/token conversion: words_per_token=0.617977
+Distillation teacher loaded: /home/trungh/teachers/sidbert-100m
+Model architecture: gpt_bert
+Model parameters: 33,046,084
+Train shard blocks: 1,034
+Val shard blocks: 61
+Optimizer: adamuon
+Muon hidden matrix tensors: 60
+Auxiliary AdamW tensors: 67
+Muon split-QKV tensors: 0
+Muon batch same-shape updates: False
+Training schedule estimate: updates_per_epoch=1,034, total_update_steps=10,340, tokens/update~=16,384
+Sequence-length curriculum: seq_len=128 through 60%, seq_len=256 through 80%, seq_len=512 through 100%
+Word-progress estimate: words/update~=10,124.9
+Validation loss eval estimate: 0 evals
+Hybrid batching: packing=continuous objective_granularity=update objective_cycle_start=causal
+Tail averaging enabled: start_step=8273 every_steps=10 artifact=final
+[step 000050] train_loss=6.7397 ce_loss=6.9439 mask=0.299 micro=50 causal_loss=6.4953 mntp_loss=7.6824
+[step 000099] saved chck_1M at 1,002,369 words
+[step 000100] train_loss=4.4045 ce_loss=5.1239 mask=0.299 micro=100 causal_loss=4.1408 mntp_loss=5.4046
+[step 000150] train_loss=3.8384 ce_loss=4.5366 mask=0.298 micro=150 causal_loss=3.4895 mntp_loss=5.1534
+[step 000198] saved chck_2M at 2,004,738 words
+[step 000200] train_loss=3.6920 ce_loss=4.4026 mask=0.297 micro=200 causal_loss=3.4851 mntp_loss=4.4817
+[step 000250] train_loss=3.2085 ce_loss=4.0157 mask=0.296 micro=250 causal_loss=2.9322 mntp_loss=4.2615
+[step 000297] saved chck_3M at 3,007,107 words
+[step 000300] train_loss=3.3451 ce_loss=4.0925 mask=0.296 micro=300 causal_loss=3.2287 mntp_loss=3.7944
+[step 000350] train_loss=3.2879 ce_loss=4.1642 mask=0.295 micro=350 causal_loss=3.1713 mntp_loss=3.7397
+[step 000396] saved chck_4M at 4,009,477 words
+[step 000400] train_loss=3.0008 ce_loss=3.7813 mask=0.294 micro=400 causal_loss=2.8791 mntp_loss=3.4638
+[step 000450] train_loss=2.7742 ce_loss=3.6609 mask=0.293 micro=450 causal_loss=2.6384 mntp_loss=3.3088
+[step 000494] saved chck_5M at 5,001,721 words
+[step 000500] train_loss=2.9695 ce_loss=3.8191 mask=0.293 micro=500 causal_loss=2.8461 mntp_loss=3.4490
+[step 000550] train_loss=2.9396 ce_loss=3.7852 mask=0.292 micro=550 causal_loss=2.8561 mntp_loss=3.2679
+[step 000593] saved chck_6M at 6,004,090 words
+[step 000600] train_loss=3.1348 ce_loss=4.0420 mask=0.291 micro=600 causal_loss=3.0975 mntp_loss=3.2805
+[step 000650] train_loss=2.9199 ce_loss=3.7321 mask=0.291 micro=650 causal_loss=2.8763 mntp_loss=3.0917
+[step 000692] saved chck_7M at 7,006,459 words
+[step 000700] train_loss=3.0035 ce_loss=3.8386 mask=0.290 micro=700 causal_loss=2.9639 mntp_loss=3.1573
+[step 000750] train_loss=2.7606 ce_loss=3.6453 mask=0.289 micro=750 causal_loss=2.6823 mntp_loss=3.0686
+[step 000791] saved chck_8M at 8,008,828 words
+[step 000800] train_loss=2.9780 ce_loss=3.8639 mask=0.288 micro=800 causal_loss=3.0482 mntp_loss=2.6977
+[step 000850] train_loss=2.8773 ce_loss=3.7276 mask=0.288 micro=850 causal_loss=2.8479 mntp_loss=2.9911
+[step 000889] saved chck_9M at 9,001,072 words
+[step 000900] train_loss=2.4973 ce_loss=3.2709 mask=0.287 micro=900 causal_loss=2.3751 mntp_loss=2.9826
+[step 000950] train_loss=3.0523 ce_loss=3.9317 mask=0.286 micro=950 causal_loss=3.1216 mntp_loss=2.7765
+[step 000988] saved chck_10M at 10,003,441 words
+[step 001000] train_loss=2.7782 ce_loss=3.6931 mask=0.286 micro=1000 causal_loss=2.7549 mntp_loss=2.8705
+Hybrid epoch 1 train_loss=3.2907 train_ce_loss=4.0861
+[step 001050] train_loss=2.4800 ce_loss=3.3089 mask=0.285 micro=1050 causal_loss=2.3427 mntp_loss=3.0118
+[step 001100] train_loss=2.7682 ce_loss=3.7064 mask=0.284 micro=1100 causal_loss=2.8204 mntp_loss=2.5571
+[step 001150] train_loss=2.5219 ce_loss=3.3851 mask=0.283 micro=1150 causal_loss=2.4388 mntp_loss=2.8517
+[step 001200] train_loss=2.6215 ce_loss=3.4772 mask=0.283 micro=1200 causal_loss=2.6663 mntp_loss=2.4389
+[step 001250] train_loss=2.6332 ce_loss=3.4764 mask=0.282 micro=1250 causal_loss=2.6093 mntp_loss=2.7297
+[step 001300] train_loss=2.6561 ce_loss=3.5965 mask=0.281 micro=1300 causal_loss=2.5803 mntp_loss=2.9586
+[step 001350] train_loss=2.6560 ce_loss=3.5445 mask=0.280 micro=1350 causal_loss=2.6940 mntp_loss=2.5001
+[step 001400] train_loss=2.7609 ce_loss=3.6588 mask=0.280 micro=1400 causal_loss=2.7114 mntp_loss=2.9557
+[step 001450] train_loss=2.3949 ce_loss=3.1804 mask=0.279 micro=1450 causal_loss=2.3107 mntp_loss=2.7331
+[step 001500] train_loss=2.4881 ce_loss=3.3123 mask=0.278 micro=1500 causal_loss=2.4090 mntp_loss=2.7990
+[step 001550] train_loss=2.6070 ce_loss=3.4637 mask=0.278 micro=1550 causal_loss=2.6360 mntp_loss=2.4883
+[step 001600] train_loss=2.6714 ce_loss=3.5349 mask=0.277 micro=1600 causal_loss=2.7264 mntp_loss=2.4438
+[step 001650] train_loss=2.5040 ce_loss=3.4061 mask=0.276 micro=1650 causal_loss=2.4972 mntp_loss=2.5325
+[step 001700] train_loss=2.5553 ce_loss=3.4346 mask=0.275 micro=1700 causal_loss=2.5878 mntp_loss=2.4188
+[step 001750] train_loss=2.5734 ce_loss=3.4231 mask=0.275 micro=1750 causal_loss=2.5714 mntp_loss=2.5821
+[step 001800] train_loss=2.3073 ce_loss=3.0170 mask=0.274 micro=1800 causal_loss=2.2377 mntp_loss=2.5974
+[step 001850] train_loss=2.3769 ce_loss=3.2318 mask=0.273 micro=1850 causal_loss=2.3402 mntp_loss=2.5295
+[step 001900] train_loss=2.7443 ce_loss=3.7822 mask=0.272 micro=1900 causal_loss=2.7404 mntp_loss=2.7602
+[step 001950] train_loss=2.4540 ce_loss=3.2960 mask=0.272 micro=1950 causal_loss=2.4618 mntp_loss=2.4209
+[step 001976] saved chck_20M at 20,006,883 words
+[step 002000] train_loss=2.5915 ce_loss=3.5154 mask=0.271 micro=2000 causal_loss=2.6427 mntp_loss=2.3729
+[step 002050] train_loss=2.5887 ce_loss=3.4479 mask=0.270 micro=2050 causal_loss=2.6006 mntp_loss=2.5387
+Hybrid epoch 2 train_loss=2.5730 train_ce_loss=3.4461
+[step 002100] train_loss=2.4670 ce_loss=3.3499 mask=0.270 micro=2100 causal_loss=2.4242 mntp_loss=2.6436
+[step 002150] train_loss=2.5335 ce_loss=3.4062 mask=0.269 micro=2150 causal_loss=2.5498 mntp_loss=2.4655
+[step 002200] train_loss=2.3901 ce_loss=3.2982 mask=0.268 micro=2200 causal_loss=2.3991 mntp_loss=2.3515
+[step 002250] train_loss=2.3604 ce_loss=3.1523 mask=0.267 micro=2250 causal_loss=2.2999 mntp_loss=2.6179
+[step 002300] train_loss=2.4422 ce_loss=3.2975 mask=0.267 micro=2300 causal_loss=2.4603 mntp_loss=2.3651
+[step 002350] train_loss=2.4698 ce_loss=3.3706 mask=0.266 micro=2350 causal_loss=2.4657 mntp_loss=2.4876
+[step 002400] train_loss=2.4406 ce_loss=3.3080 mask=0.265 micro=2400 causal_loss=2.4789 mntp_loss=2.2744
+[step 002450] train_loss=2.4543 ce_loss=3.3391 mask=0.264 micro=2450 causal_loss=2.4727 mntp_loss=2.3748
+[step 002500] train_loss=2.3609 ce_loss=3.3112 mask=0.264 micro=2500 causal_loss=2.3372 mntp_loss=2.4658
+[step 002550] train_loss=2.4989 ce_loss=3.3053 mask=0.263 micro=2550 causal_loss=2.5007 mntp_loss=2.4914
+[step 002600] train_loss=2.5124 ce_loss=3.4293 mask=0.262 micro=2600 causal_loss=2.5545 mntp_loss=2.3316
+[step 002650] train_loss=2.3053 ce_loss=3.0973 mask=0.262 micro=2650 causal_loss=2.2604 mntp_loss=2.4988
+[step 002700] train_loss=2.6088 ce_loss=3.5875 mask=0.261 micro=2700 causal_loss=2.6284 mntp_loss=2.5250
+[step 002750] train_loss=2.3758 ce_loss=3.3208 mask=0.260 micro=2750 causal_loss=2.4265 mntp_loss=2.1460
+[step 002800] train_loss=2.0791 ce_loss=2.8896 mask=0.259 micro=2800 causal_loss=1.9883 mntp_loss=2.4818
+[step 002850] train_loss=2.5069 ce_loss=3.4414 mask=0.259 micro=2850 causal_loss=2.5493 mntp_loss=2.3217
+[step 002900] train_loss=2.2718 ce_loss=3.1006 mask=0.258 micro=2900 causal_loss=2.3262 mntp_loss=2.0240
+[step 002950] train_loss=2.4577 ce_loss=3.3797 mask=0.257 micro=2950 causal_loss=2.4591 mntp_loss=2.4514
+[step 002963] saved chck_30M at 30,000,199 words
+[step 003000] train_loss=2.2061 ce_loss=3.0252 mask=0.256 micro=3000 causal_loss=2.1556 mntp_loss=2.4253
+[step 003050] train_loss=2.6080 ce_loss=3.5723 mask=0.256 micro=3050 causal_loss=2.6198 mntp_loss=2.5558
+[step 003100] train_loss=2.4511 ce_loss=3.4538 mask=0.255 micro=3100 causal_loss=2.5028 mntp_loss=2.2167
+Hybrid epoch 3 train_loss=2.4189 train_ce_loss=3.3068
+[step 003150] train_loss=2.3480 ce_loss=3.2512 mask=0.254 micro=3150 causal_loss=2.3608 mntp_loss=2.2924
+[step 003200] train_loss=2.2643 ce_loss=3.1681 mask=0.254 micro=3200 causal_loss=2.2926 mntp_loss=2.1351
+[step 003250] train_loss=2.3744 ce_loss=3.2801 mask=0.253 micro=3250 causal_loss=2.3794 mntp_loss=2.3519
+[step 003300] train_loss=2.2308 ce_loss=3.0795 mask=0.252 micro=3300 causal_loss=2.2037 mntp_loss=2.3529
+[step 003350] train_loss=2.4656 ce_loss=3.3495 mask=0.251 micro=3350 causal_loss=2.5134 mntp_loss=2.2466
+[step 003400] train_loss=2.2412 ce_loss=3.0838 mask=0.251 micro=3400 causal_loss=2.2229 mntp_loss=2.3241
+[step 003450] train_loss=2.3863 ce_loss=3.2469 mask=0.250 micro=3450 causal_loss=2.4077 mntp_loss=2.2881
+[step 003500] train_loss=2.3649 ce_loss=3.2428 mask=0.249 micro=3500 causal_loss=2.3376 mntp_loss=2.4872
+[step 003550] train_loss=2.3166 ce_loss=3.1864 mask=0.249 micro=3550 causal_loss=2.3489 mntp_loss=2.1699
+[step 003600] train_loss=2.3896 ce_loss=3.3344 mask=0.248 micro=3600 causal_loss=2.4434 mntp_loss=2.1337
+[step 003650] train_loss=2.2519 ce_loss=3.1385 mask=0.247 micro=3650 causal_loss=2.2666 mntp_loss=2.1838
+[step 003700] train_loss=2.4502 ce_loss=3.3999 mask=0.246 micro=3700 causal_loss=2.4619 mntp_loss=2.3965
+[step 003750] train_loss=2.2006 ce_loss=3.0809 mask=0.246 micro=3750 causal_loss=2.1613 mntp_loss=2.3826
+[step 003800] train_loss=2.3181 ce_loss=3.2416 mask=0.245 micro=3800 causal_loss=2.3413 mntp_loss=2.2119
+[step 003850] train_loss=2.3661 ce_loss=3.2715 mask=0.244 micro=3850 causal_loss=2.3801 mntp_loss=2.3022
+[step 003900] train_loss=2.1915 ce_loss=3.0545 mask=0.243 micro=3900 causal_loss=2.1672 mntp_loss=2.3026
+[step 003950] train_loss=2.2067 ce_loss=3.1592 mask=0.243 micro=3950 causal_loss=2.2360 mntp_loss=2.0661
+[step 003951] saved chck_40M at 40,003,641 words
+[step 004000] train_loss=2.1180 ce_loss=2.9826 mask=0.242 micro=4000 causal_loss=2.0911 mntp_loss=2.2445
+[step 004050] train_loss=2.3716 ce_loss=3.2824 mask=0.241 micro=4050 causal_loss=2.4296 mntp_loss=2.0923
+[step 004100] train_loss=2.2477 ce_loss=3.1857 mask=0.241 micro=4100 causal_loss=2.2468 mntp_loss=2.2518
+Hybrid epoch 4 train_loss=2.3001 train_ce_loss=3.1962
+[step 004150] train_loss=2.4500 ce_loss=3.3789 mask=0.240 micro=4150 causal_loss=2.5108 mntp_loss=2.1495
+[step 004200] train_loss=2.1224 ce_loss=2.9745 mask=0.239 micro=4200 causal_loss=2.1289 mntp_loss=2.0914
+[step 004250] train_loss=2.2781 ce_loss=3.2125 mask=0.238 micro=4250 causal_loss=2.3091 mntp_loss=2.1291
+[step 004300] train_loss=2.1547 ce_loss=3.0266 mask=0.238 micro=4300 causal_loss=2.1401 mntp_loss=2.2233
+[step 004350] train_loss=2.2571 ce_loss=3.1347 mask=0.237 micro=4350 causal_loss=2.2938 mntp_loss=2.0816
+[step 004400] train_loss=2.2519 ce_loss=3.1780 mask=0.236 micro=4400 causal_loss=2.2402 mntp_loss=2.3077
+[step 004450] train_loss=2.2321 ce_loss=3.2220 mask=0.235 micro=4450 causal_loss=2.3029 mntp_loss=1.8853
+[step 004500] train_loss=1.9668 ce_loss=2.7918 mask=0.235 micro=4500 causal_loss=1.9484 mntp_loss=2.0545
+[step 004550] train_loss=2.2077 ce_loss=3.1368 mask=0.234 micro=4550 causal_loss=2.2154 mntp_loss=2.1707
+[step 004600] train_loss=2.2317 ce_loss=3.1387 mask=0.233 micro=4600 causal_loss=2.2609 mntp_loss=2.0891
+[step 004650] train_loss=2.2180 ce_loss=3.2194 mask=0.233 micro=4650 causal_loss=2.2493 mntp_loss=2.0607
+[step 004700] train_loss=2.3876 ce_loss=3.3819 mask=0.232 micro=4700 causal_loss=2.4194 mntp_loss=2.2350
+[step 004750] train_loss=1.9850 ce_loss=2.7481 mask=0.231 micro=4750 causal_loss=1.9636 mntp_loss=2.0899
+[step 004800] train_loss=2.1212 ce_loss=2.9709 mask=0.230 micro=4800 causal_loss=2.1625 mntp_loss=1.9164
+[step 004850] train_loss=2.1543 ce_loss=3.1087 mask=0.230 micro=4850 causal_loss=2.1950 mntp_loss=1.9466
+[step 004900] train_loss=2.3038 ce_loss=3.3239 mask=0.229 micro=4900 causal_loss=2.3302 mntp_loss=2.1715
+[step 004939] saved chck_50M at 50,007,082 words
+[step 004950] train_loss=2.3047 ce_loss=3.2419 mask=0.228 micro=4950 causal_loss=2.3407 mntp_loss=2.1295
+[step 005000] train_loss=2.2276 ce_loss=3.2246 mask=0.227 micro=5000 causal_loss=2.2812 mntp_loss=1.9612
+[step 005050] train_loss=2.2204 ce_loss=3.1499 mask=0.227 micro=5050 causal_loss=2.2426 mntp_loss=2.1125
+[step 005100] train_loss=2.0646 ce_loss=2.9839 mask=0.226 micro=5100 causal_loss=2.0844 mntp_loss=1.9643
+[step 005150] train_loss=2.1415 ce_loss=3.0808 mask=0.225 micro=5150 causal_loss=2.1772 mntp_loss=1.9612
+Hybrid epoch 5 train_loss=2.1954 train_ce_loss=3.1166
+[step 005200] train_loss=2.2066 ce_loss=3.2033 mask=0.225 micro=5200 causal_loss=2.2789 mntp_loss=1.8257
+[step 005250] train_loss=2.0615 ce_loss=2.9323 mask=0.224 micro=5250 causal_loss=2.0868 mntp_loss=1.9321
+[step 005300] train_loss=2.0933 ce_loss=3.0252 mask=0.223 micro=5300 causal_loss=2.1088 mntp_loss=2.0142
+[step 005350] train_loss=2.1727 ce_loss=3.1495 mask=0.222 micro=5350 causal_loss=2.2081 mntp_loss=1.9933
+[step 005400] train_loss=2.1335 ce_loss=3.0817 mask=0.222 micro=5400 causal_loss=2.1825 mntp_loss=1.8745
+[step 005450] train_loss=2.1412 ce_loss=3.0291 mask=0.221 micro=5450 causal_loss=2.1796 mntp_loss=1.9439
+[step 005500] train_loss=2.1220 ce_loss=3.0388 mask=0.220 micro=5500 causal_loss=2.1519 mntp_loss=1.9704
+[step 005550] train_loss=2.1429 ce_loss=3.0847 mask=0.219 micro=5550 causal_loss=2.1549 mntp_loss=2.0813
+[step 005600] train_loss=2.0457 ce_loss=2.9842 mask=0.219 micro=5600 causal_loss=2.0462 mntp_loss=2.0433
+[step 005650] train_loss=2.2178 ce_loss=3.1740 mask=0.218 micro=5650 causal_loss=2.2581 mntp_loss=2.0108
+[step 005700] train_loss=2.1635 ce_loss=3.1603 mask=0.217 micro=5700 causal_loss=2.2082 mntp_loss=1.9273
+[step 005750] train_loss=2.1449 ce_loss=3.1703 mask=0.217 micro=5750 causal_loss=2.1941 mntp_loss=1.8849
+[step 005800] train_loss=2.0867 ce_loss=3.0252 mask=0.216 micro=5800 causal_loss=2.1061 mntp_loss=1.9843
+[step 005850] train_loss=2.0249 ce_loss=2.9302 mask=0.215 micro=5850 causal_loss=2.1006 mntp_loss=1.6245
+[step 005900] train_loss=2.1981 ce_loss=3.1719 mask=0.214 micro=5900 causal_loss=2.2706 mntp_loss=1.8103
+[step 005926] saved chck_60M at 60,000,399 words
+[step 005950] train_loss=2.0996 ce_loss=3.0467 mask=0.214 micro=5950 causal_loss=2.1607 mntp_loss=1.7709
+[step 006000] train_loss=2.0133 ce_loss=2.9346 mask=0.213 micro=6000 causal_loss=2.0306 mntp_loss=1.9217
+[step 006050] train_loss=1.9623 ce_loss=2.8670 mask=0.212 micro=6050 causal_loss=1.9731 mntp_loss=1.9050
+[step 006100] train_loss=1.9793 ce_loss=2.9669 mask=0.212 micro=6100 causal_loss=2.0124 mntp_loss=1.8024
+[step 006150] train_loss=2.1765 ce_loss=3.1465 mask=0.211 micro=6150 causal_loss=2.2299 mntp_loss=1.8895
+[step 006200] train_loss=1.9388 ce_loss=2.8387 mask=0.210 micro=6200 causal_loss=1.9679 mntp_loss=1.7774
+Hybrid epoch 6 train_loss=2.0991 train_ce_loss=3.0425
+[step 006250] train_loss=1.9021 ce_loss=2.7692 mask=0.209 micro=6250 causal_loss=1.9360 mntp_loss=1.7185
+[step 006300] train_loss=1.7995 ce_loss=2.6646 mask=0.209 micro=6300 causal_loss=1.8044 mntp_loss=1.7732
+[step 006350] train_loss=2.0425 ce_loss=3.0321 mask=0.208 micro=6350 causal_loss=2.0589 mntp_loss=1.9555
+[step 006400] train_loss=2.0888 ce_loss=3.1023 mask=0.207 micro=6400 causal_loss=2.1743 mntp_loss=1.6078
+[step 006450] train_loss=1.9073 ce_loss=2.8018 mask=0.206 micro=6450 causal_loss=1.9417 mntp_loss=1.7220
+[step 006500] train_loss=1.9871 ce_loss=2.9280 mask=0.206 micro=6500 causal_loss=2.0352 mntp_loss=1.7244
+[step 006550] train_loss=2.0770 ce_loss=3.0932 mask=0.205 micro=6550 causal_loss=2.1389 mntp_loss=1.7311
+[step 006600] train_loss=2.0465 ce_loss=3.0465 mask=0.204 micro=6600 causal_loss=2.0821 mntp_loss=1.8529
+[step 006650] train_loss=1.9270 ce_loss=2.9164 mask=0.204 micro=6650 causal_loss=1.9760 mntp_loss=1.6421
+[step 006700] train_loss=2.0104 ce_loss=3.0149 mask=0.203 micro=6700 causal_loss=2.0893 mntp_loss=1.5648
+[step 006750] train_loss=2.0207 ce_loss=2.9292 mask=0.202 micro=6750 causal_loss=2.0906 mntp_loss=1.6241
+[step 006800] train_loss=1.9306 ce_loss=2.8852 mask=0.201 micro=6800 causal_loss=1.9692 mntp_loss=1.7118
+[step 006850] train_loss=2.1439 ce_loss=3.2285 mask=0.201 micro=6850 causal_loss=2.2115 mntp_loss=1.7569
+[step 006900] train_loss=1.7753 ce_loss=2.7017 mask=0.200 micro=6900 causal_loss=1.7889 mntp_loss=1.6985
+[step 006914] saved chck_70M at 70,003,840 words
+[step 006950] train_loss=1.7387 ce_loss=2.6688 mask=0.199 micro=6950 causal_loss=1.7720 mntp_loss=1.5461
+[step 007000] train_loss=1.9259 ce_loss=2.8725 mask=0.198 micro=7000 causal_loss=1.9788 mntp_loss=1.6204
+[step 007050] train_loss=1.8784 ce_loss=2.8197 mask=0.198 micro=7050 causal_loss=1.9055 mntp_loss=1.7256
+[step 007100] train_loss=1.9158 ce_loss=2.8908 mask=0.197 micro=7100 causal_loss=1.9653 mntp_loss=1.6284
+[step 007150] train_loss=1.8192 ce_loss=2.7407 mask=0.196 micro=7150 causal_loss=1.8757 mntp_loss=1.4892
+[step 007200] train_loss=1.7466 ce_loss=2.6362 mask=0.196 micro=7200 causal_loss=1.7534 mntp_loss=1.7063
+Hybrid epoch 7 train_loss=1.9302 train_ce_loss=2.8849
+[step 007250] train_loss=1.6968 ce_loss=2.6156 mask=0.195 micro=7250 causal_loss=1.7511 mntp_loss=1.3803
+[step 007300] train_loss=2.0544 ce_loss=3.1035 mask=0.194 micro=7300 causal_loss=2.1412 mntp_loss=1.5356
+[step 007350] train_loss=2.0715 ce_loss=3.1282 mask=0.193 micro=7350 causal_loss=2.1628 mntp_loss=1.5265
+[step 007400] train_loss=1.7973 ce_loss=2.7293 mask=0.193 micro=7400 causal_loss=1.8557 mntp_loss=1.4494
+[step 007450] train_loss=1.9267 ce_loss=2.9383 mask=0.192 micro=7450 causal_loss=1.9860 mntp_loss=1.5722
+[step 007500] train_loss=1.8028 ce_loss=2.7492 mask=0.191 micro=7500 causal_loss=1.8306 mntp_loss=1.6377
+[step 007550] train_loss=1.7608 ce_loss=2.6710 mask=0.190 micro=7550 causal_loss=1.7997 mntp_loss=1.5277
+[step 007600] train_loss=1.7232 ce_loss=2.6533 mask=0.190 micro=7600 causal_loss=1.7716 mntp_loss=1.4306
+[step 007650] train_loss=1.9176 ce_loss=2.8977 mask=0.189 micro=7650 causal_loss=1.9819 mntp_loss=1.5274
+[step 007700] train_loss=1.8318 ce_loss=2.8186 mask=0.188 micro=7700 causal_loss=1.8823 mntp_loss=1.5331
+[step 007750] train_loss=1.8992 ce_loss=2.8861 mask=0.188 micro=7750 causal_loss=1.9399 mntp_loss=1.6559
+[step 007800] train_loss=1.7486 ce_loss=2.6136 mask=0.187 micro=7800 causal_loss=1.7819 mntp_loss=1.5444
+[step 007850] train_loss=1.6765 ce_loss=2.6004 mask=0.186 micro=7850 causal_loss=1.7206 mntp_loss=1.4059
+[step 007900] train_loss=1.6950 ce_loss=2.6004 mask=0.185 micro=7900 causal_loss=1.7279 mntp_loss=1.4943
+[step 007902] saved chck_80M at 80,007,281 words
+[step 007950] train_loss=1.9167 ce_loss=2.9673 mask=0.185 micro=7950 causal_loss=1.9728 mntp_loss=1.5694
+[step 008000] train_loss=1.8850 ce_loss=2.9032 mask=0.184 micro=8000 causal_loss=1.9437 mntp_loss=1.5175
+[step 008050] train_loss=1.7347 ce_loss=2.6766 mask=0.183 micro=8050 causal_loss=1.8087 mntp_loss=1.2596
+[step 008100] train_loss=1.8406 ce_loss=2.8364 mask=0.182 micro=8100 causal_loss=1.8841 mntp_loss=1.5721
+[step 008150] train_loss=1.8224 ce_loss=2.8281 mask=0.182 micro=8150 causal_loss=1.8868 mntp_loss=1.4174
+[step 008200] train_loss=1.7387 ce_loss=2.6848 mask=0.181 micro=8200 causal_loss=1.7793 mntp_loss=1.4835
+[step 008250] train_loss=1.7979 ce_loss=2.7969 mask=0.180 micro=8250 causal_loss=1.8745 mntp_loss=1.3019
+Hybrid epoch 8 train_loss=1.8291 train_ce_loss=2.8002
+[step 008300] train_loss=1.5981 ce_loss=2.4823 mask=0.180 micro=8300 causal_loss=1.6474 mntp_loss=1.2841
+[step 008350] train_loss=1.6733 ce_loss=2.6133 mask=0.179 micro=8350 causal_loss=1.7325 mntp_loss=1.2894
+[step 008400] train_loss=1.7977 ce_loss=2.7837 mask=0.178 micro=8400 causal_loss=1.8265 mntp_loss=1.6172
+[step 008450] train_loss=1.6219 ce_loss=2.5822 mask=0.177 micro=8450 causal_loss=1.6407 mntp_loss=1.5027
+[step 008500] train_loss=1.5511 ce_loss=2.4424 mask=0.177 micro=8500 causal_loss=1.5683 mntp_loss=1.4381
+[step 008550] train_loss=1.7350 ce_loss=2.7236 mask=0.176 micro=8550 causal_loss=1.7570 mntp_loss=1.5973
+[step 008600] train_loss=1.6597 ce_loss=2.6286 mask=0.175 micro=8600 causal_loss=1.7175 mntp_loss=1.2754
+[step 008650] train_loss=1.5542 ce_loss=2.4526 mask=0.175 micro=8650 causal_loss=1.5725 mntp_loss=1.4363
+[step 008700] train_loss=1.6998 ce_loss=2.6746 mask=0.174 micro=8700 causal_loss=1.7560 mntp_loss=1.3302
+[step 008750] train_loss=1.6560 ce_loss=2.6402 mask=0.173 micro=8750 causal_loss=1.7087 mntp_loss=1.3061
+[step 008800] train_loss=1.6819 ce_loss=2.6935 mask=0.172 micro=8800 causal_loss=1.7205 mntp_loss=1.4329
+[step 008850] train_loss=1.7622 ce_loss=2.7615 mask=0.172 micro=8850 causal_loss=1.8227 mntp_loss=1.3653
+[step 008889] saved chck_90M at 90,000,598 words
+[step 008900] train_loss=1.6206 ce_loss=2.5702 mask=0.171 micro=8900 causal_loss=1.6811 mntp_loss=1.2129
+[step 008950] train_loss=1.6271 ce_loss=2.5776 mask=0.170 micro=8950 causal_loss=1.6482 mntp_loss=1.4899
+[step 009000] train_loss=1.6840 ce_loss=2.6581 mask=0.169 micro=9000 causal_loss=1.7524 mntp_loss=1.2203
+[step 009050] train_loss=1.4955 ce_loss=2.3401 mask=0.169 micro=9050 causal_loss=1.5188 mntp_loss=1.3365
+[step 009100] train_loss=1.5949 ce_loss=2.5398 mask=0.168 micro=9100 causal_loss=1.6417 mntp_loss=1.2750
+[step 009150] train_loss=1.5946 ce_loss=2.5135 mask=0.167 micro=9150 causal_loss=1.6196 mntp_loss=1.4259
+[step 009200] train_loss=1.6235 ce_loss=2.5869 mask=0.167 micro=9200 causal_loss=1.6731 mntp_loss=1.2872
+[step 009250] train_loss=1.6341 ce_loss=2.5964 mask=0.166 micro=9250 causal_loss=1.6905 mntp_loss=1.2456
+[step 009300] train_loss=1.6446 ce_loss=2.6117 mask=0.165 micro=9300 causal_loss=1.6889 mntp_loss=1.3453
+Hybrid epoch 9 train_loss=1.6458 train_ce_loss=2.5990
+[step 009350] train_loss=1.5079 ce_loss=2.4104 mask=0.164 micro=9350 causal_loss=1.5671 mntp_loss=1.0944
+[step 009400] train_loss=1.7837 ce_loss=2.8515 mask=0.164 micro=9400 causal_loss=1.8702 mntp_loss=1.1779
+[step 009450] train_loss=1.7533 ce_loss=2.8178 mask=0.163 micro=9450 causal_loss=1.8253 mntp_loss=1.2417
+[step 009500] train_loss=1.6982 ce_loss=2.6716 mask=0.162 micro=9500 causal_loss=1.7468 mntp_loss=1.3638
+[step 009550] train_loss=1.5743 ce_loss=2.5222 mask=0.161 micro=9550 causal_loss=1.6367 mntp_loss=1.1266
+[step 009600] train_loss=1.5601 ce_loss=2.4890 mask=0.161 micro=9600 causal_loss=1.6171 mntp_loss=1.1466
+[step 009650] train_loss=1.6941 ce_loss=2.7159 mask=0.160 micro=9650 causal_loss=1.7595 mntp_loss=1.2224
+[step 009700] train_loss=1.5423 ce_loss=2.4319 mask=0.159 micro=9700 causal_loss=1.5700 mntp_loss=1.3435
+[step 009750] train_loss=1.6205 ce_loss=2.5778 mask=0.159 micro=9750 causal_loss=1.6516 mntp_loss=1.3983
+[step 009800] train_loss=1.5170 ce_loss=2.4335 mask=0.158 micro=9800 causal_loss=1.5650 mntp_loss=1.1665
+[step 009850] train_loss=1.7102 ce_loss=2.6866 mask=0.157 micro=9850 causal_loss=1.7756 mntp_loss=1.2401
+[step 009877] saved chck_100M at 100,004,039 words
+[step 009900] train_loss=1.5231 ce_loss=2.4415 mask=0.156 micro=9900 causal_loss=1.5598 mntp_loss=1.2538
+[step 009950] train_loss=1.6802 ce_loss=2.6592 mask=0.156 micro=9950 causal_loss=1.7362 mntp_loss=1.2748
+[step 010000] train_loss=1.6445 ce_loss=2.6089 mask=0.155 micro=10000 causal_loss=1.6822 mntp_loss=1.3671
+[step 010050] train_loss=1.7078 ce_loss=2.6822 mask=0.154 micro=10050 causal_loss=1.7720 mntp_loss=1.2276
+[step 010100] train_loss=1.5247 ce_loss=2.4407 mask=0.153 micro=10100 causal_loss=1.5537 mntp_loss=1.3118
+[step 010150] train_loss=1.7376 ce_loss=2.7728 mask=0.153 micro=10150 causal_loss=1.8125 mntp_loss=1.1766
+[step 010200] train_loss=1.7048 ce_loss=2.7407 mask=0.152 micro=10200 causal_loss=1.7780 mntp_loss=1.1505
+[step 010250] train_loss=1.6985 ce_loss=2.6908 mask=0.151 micro=10250 causal_loss=1.7501 mntp_loss=1.3096
+[step 010300] train_loss=1.5384 ce_loss=2.4846 mask=0.151 micro=10300 causal_loss=1.5716 mntp_loss=1.2932
+Hybrid epoch 10 train_loss=1.6306 train_ce_loss=2.5968
+[epoch 0010 final] val_causal_loss=3.7713 val_mntp_loss=2.6738
+Saved tail-averaged checkpoint: snapshots=207 fraction=0.2 name=final
