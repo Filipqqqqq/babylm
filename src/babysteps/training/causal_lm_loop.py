@@ -369,6 +369,9 @@ def train_causal_lm(
     comps_plot_every_evals: int = 1,
     words_per_token: float | None = None,
     benchmark_plot_x_axis: str = "step",
+    distillation_teacher: torch.nn.Module | None = None,
+    kd_alpha: float = 0.5,
+    kd_temperature: float = 2.0,
 ) -> list[dict[str, Any]]:
     """Train a causal LM and return the metric history."""
 
@@ -1195,6 +1198,34 @@ def train_causal_lm(
                             batch_nextlat_kl_weight * nextlat_result.kl_loss
                         )
                         total_loss = loss + weighted_nextlat_loss + weighted_nextlat_kl_loss
+                    elif distillation_teacher is not None:
+                        outputs = model(input_ids=input_ids, attention_mask=attention_mask)
+                        loss, token_count = compute_causal_lm_loss_from_logits(
+                            logits=outputs.logits,
+                            labels=labels,
+                            loss_mask=loss_mask,
+                        )
+                        with torch.no_grad():
+                            distillation_teacher.model.is_causal = True
+                            teacher_logits = distillation_teacher(
+                                input_ids=input_ids,
+                                attention_mask=attention_mask,
+                                return_dict=True,
+                            ).logits
+                        total_loss = loss
+                        valid = loss_mask.reshape(-1).bool()
+                        if valid.any():
+                            T = kd_temperature
+                            vocab = outputs.logits.size(-1)
+                            s_logits = outputs.logits.reshape(-1, vocab)[valid].float() / T
+                            t_logits = teacher_logits.reshape(-1, vocab)[valid].float() / T
+                            kd_loss = F.kl_div(
+                                F.log_softmax(s_logits, dim=-1),
+                                F.log_softmax(t_logits, dim=-1),
+                                log_target=True,
+                                reduction="batchmean",
+                            ) * (T * T)
+                            total_loss = (1.0 - kd_alpha) * loss + kd_alpha * kd_loss
                     else:
                         loss, token_count = compute_causal_lm_loss(
                             model,
@@ -1495,7 +1526,7 @@ def train_causal_lm(
                     "tokens_seen": int(cumulative_tokens_seen),
                     "loss": window_loss,
                 }
-                if nextlat_enabled:
+                if nextlat_enabled or distillation_teacher is not None:
                     record["total_loss"] = (
                         window_total_loss_sum / max(1.0, window_tokens)
                     )
@@ -1559,6 +1590,8 @@ def train_causal_lm(
                 if words_per_token is not None:
                     record["words_seen"] = cumulative_tokens_seen * words_per_token
                 message = f"[step {global_step:06d}] train_loss={window_loss:.4f}"
+                if distillation_teacher is not None:
+                    message += f" total_loss={record['total_loss']:.4f}"
                 if window_nextlat_transition_count:
                     message += (
                         " total_loss="
