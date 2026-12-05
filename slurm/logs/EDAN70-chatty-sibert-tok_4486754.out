@@ -1,0 +1,117 @@
+Fri Dec  4 02:13:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     Off |   00000000:4B:00.0 Off |                    0 |
+|  0%   50C    P0             84W /  300W |      58MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1864      G   /usr/libexec/Xorg                        47MiB |
++-----------------------------------------------------------------------------------------+
+Output dir: /home/trungh/babylm-baby-steps-runs/training/chatty_sibert_tok_seed42
+Words/token estimation: enabled, sample_tokens=1,000,000
+Data format: token_shards
+Train shard blocks: 1,034
+Val shard blocks: 61
+Estimated words_per_token: 0.454529 (454,529 words / 1,000,000 tokens)
+Model architecture: llama
+Liger kernel applied: False
+LLaMA dropout: attention=0.1 embd=0.1 resid=0.1
+Model parameters: 127,555,456
+Optimizer: muon_pe
+Muon hidden matrix tensors: 84
+Auxiliary AdamW tensors: 26
+Muon split-QKV tensors: 0
+Muon batch same-shape updates: True
+[step 000034] saved chck_1M at 1,012,792 words
+[step 000050] train_loss=8.2620 optimizer_step_ms=72.97
+[step 000068] saved chck_2M at 2,025,585 words
+[step 000100] train_loss=5.1176 optimizer_step_ms=71.29
+[step 000101] saved chck_3M at 3,008,589 words
+[step 000135] saved chck_4M at 4,021,382 words
+[step 000150] train_loss=4.4797 optimizer_step_ms=71.29
+[step 000168] saved chck_5M at 5,004,386 words
+[step 000200] train_loss=4.2275 optimizer_step_ms=71.36
+[step 000202] saved chck_6M at 6,017,179 words
+[step 000235] saved chck_7M at 7,000,183 words
+[step 000250] train_loss=4.0505 optimizer_step_ms=71.28
+Epoch 1 train_loss=5.1775
+[step 000270] saved chck_8M at 8,027,869 words
+[step 000300] train_loss=3.7520 optimizer_step_ms=71.25
+[step 000303] saved chck_9M at 9,010,874 words
+[step 000337] saved chck_10M at 10,023,666 words
+[step 000350] train_loss=3.8557 optimizer_step_ms=71.32
+[step 000400] train_loss=3.5827 optimizer_step_ms=71.33
+[step 000450] train_loss=3.4951 optimizer_step_ms=71.37
+[step 000500] train_loss=3.5281 optimizer_step_ms=71.32
+[step 000500] val_loss=4.9410
+Epoch 2 train_loss=3.6343
+[step 000550] train_loss=3.4044 optimizer_step_ms=71.34
+[step 000600] train_loss=3.3420 optimizer_step_ms=71.33
+[step 000650] train_loss=3.3719 optimizer_step_ms=71.35
+[step 000672] saved chck_20M at 20,002,650 words
+[step 000700] train_loss=3.2891 optimizer_step_ms=71.29
+[step 000750] train_loss=3.1952 optimizer_step_ms=71.31
+Epoch 3 train_loss=3.3253
+[step 000800] train_loss=3.1141 optimizer_step_ms=71.28
+[step 000850] train_loss=3.1537 optimizer_step_ms=71.30
+[step 000900] train_loss=3.1544 optimizer_step_ms=71.28
+[step 000950] train_loss=3.1645 optimizer_step_ms=71.28
+[step 001000] train_loss=3.0458 optimizer_step_ms=71.25
+[step 001000] val_loss=4.4950
+[step 001008] saved chck_30M at 30,011,423 words
+Epoch 4 train_loss=3.1157
+[step 001050] train_loss=2.8944 optimizer_step_ms=71.37
+[step 001100] train_loss=3.0171 optimizer_step_ms=71.32
+[step 001150] train_loss=2.9181 optimizer_step_ms=71.32
+[step 001200] train_loss=2.9635 optimizer_step_ms=71.29
+[step 001250] train_loss=3.0194 optimizer_step_ms=71.30
+Epoch 5 train_loss=2.9718
+[step 001300] train_loss=2.9005 optimizer_step_ms=71.28
+[step 001344] saved chck_40M at 40,020,195 words
+[step 001350] train_loss=2.8481 optimizer_step_ms=71.25
+[step 001400] train_loss=2.8865 optimizer_step_ms=71.21
+[step 001450] train_loss=2.9539 optimizer_step_ms=71.27
+[step 001500] train_loss=2.7720 optimizer_step_ms=71.21
+[step 001500] val_loss=4.3086
+[step 001550] train_loss=2.7881 optimizer_step_ms=71.25
+Epoch 6 train_loss=2.8532
+[step 001600] train_loss=2.7609 optimizer_step_ms=71.25
+[step 001650] train_loss=2.8197 optimizer_step_ms=71.25
+[step 001680] saved chck_50M at 50,028,967 words
+[step 001700] train_loss=2.7462 optimizer_step_ms=71.23
+[step 001750] train_loss=2.7345 optimizer_step_ms=71.24
+[step 001800] train_loss=2.6992 optimizer_step_ms=71.22
+Epoch 7 train_loss=2.7520
+[step 001850] train_loss=2.7133 optimizer_step_ms=71.22
+[step 001900] train_loss=2.6331 optimizer_step_ms=71.21
+[step 001950] train_loss=2.7164 optimizer_step_ms=71.20
+[step 002000] train_loss=2.6566 optimizer_step_ms=71.20
+[step 002000] val_loss=4.2158
+[step 002015] saved chck_60M at 60,007,951 words
+[step 002050] train_loss=2.6447 optimizer_step_ms=71.26
+Epoch 8 train_loss=2.6655
+[step 002100] train_loss=2.6180 optimizer_step_ms=71.27
+[step 002150] train_loss=2.6405 optimizer_step_ms=71.27
+[step 002200] train_loss=2.6217 optimizer_step_ms=71.26
+[step 002250] train_loss=2.6135 optimizer_step_ms=71.37
+[step 002300] train_loss=2.5299 optimizer_step_ms=71.30
+Epoch 9 train_loss=2.6014
+[step 002350] train_loss=2.4508 optimizer_step_ms=71.30
+[step 002351] saved chck_70M at 70,016,723 words
+[step 002400] train_loss=2.5595 optimizer_step_ms=71.26
+[step 002450] train_loss=2.5853 optimizer_step_ms=71.20
+[step 002500] train_loss=2.6038 optimizer_step_ms=71.20
+[step 002500] val_loss=4.2009
+[step 002550] train_loss=2.5880 optimizer_step_ms=71.18
+Epoch 10 train_loss=2.5691

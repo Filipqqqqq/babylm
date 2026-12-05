@@ -1,9 +1,9 @@
 #!/bin/bash
-#SBATCH -A lu2025-7-98
+#SBATCH -A lu2026-7-142
 #SBATCH -p gpua40i
 #SBATCH --gres=gpu:1
 #SBATCH -t 01:00:00
-#SBATCH -J EDAN70-zero-shot-step-eval-murphy-law
+#SBATCH -J EDAN70-zero-shot-step-eval-chatty-sibert-tok
 #SBATCH -o logs/%x_%j.out
 #SBATCH -e logs/%x_%j.err
 #SBATCH --mail-user=ba3187ho-s@student.lu.se
