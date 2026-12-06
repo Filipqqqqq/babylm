@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH -A lu2026-7-142
+#SBATCH -p gpua40i
+#SBATCH --gres=gpu:1
+#SBATCH -t 05:00:00
+#SBATCH -J gpt2-sibert_tok
+#SBATCH -o logs/%x_%j.out
+#SBATCH -e logs/%x_%j.err
+#SBATCH --mail-user=ba3187ho-s@student.lu.se
+#SBATCH --mail-type=FAIL,END
+
+module purge
+module load GCCcore/13.3.0 Python/3.12.3
+cd ~/babylm
+source .venv/bin/activate
+export HF_HUB_OFFLINE=1
+export PYTHONUNBUFFERED=1
+
+nvidia-smi
+python scripts/train/train_causal_lm.py \
+  --config configs/train/gpt2_sidbert_tok.yaml
