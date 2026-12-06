@@ -1,0 +1,120 @@
+Sat Dec  5 23:09:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     Off |   00000000:4B:00.0 Off |                    0 |
+|  0%   25C    P8             23W /  300W |      62MiB /  46068MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1531      G   /usr/libexec/Xorg                        51MiB |
++-----------------------------------------------------------------------------------------+
+Output dir: /home/trungh/babylm-baby-steps-runs/training/chatty_sibert_distill_seed42
+Words/token conversion: words_per_token=0.617977
+Data format: token_shards
+Train shard blocks: 1,034
+Val shard blocks: 61
+Distillation teacher loaded: /home/trungh/teachers/sidbert-100m
+Model architecture: llama
+Liger kernel applied: False
+LLaMA dropout: attention=0.1 embd=0.1 resid=0.1
+Model parameters: 127,555,456
+Optimizer: muon_pe
+Muon hidden matrix tensors: 84
+Auxiliary AdamW tensors: 26
+Muon split-QKV tensors: 0
+Muon batch same-shape updates: True
+[step 000025] saved chck_1M at 1,012,494 words
+[step 000050] saved chck_2M at 2,024,988 words
+[step 000050] train_loss=8.2720 total_loss=7.9193 optimizer_step_ms=74.15
+[step 000075] saved chck_3M at 3,037,482 words
+[step 000099] saved chck_4M at 4,009,477 words
+[step 000100] train_loss=5.1744 total_loss=4.8113 optimizer_step_ms=71.42
+[step 000124] saved chck_5M at 5,021,971 words
+[step 000149] saved chck_6M at 6,034,465 words
+[step 000150] train_loss=4.4846 total_loss=3.7261 optimizer_step_ms=71.48
+[step 000173] saved chck_7M at 7,006,459 words
+[step 000198] saved chck_8M at 8,018,953 words
+[step 000200] train_loss=4.2045 total_loss=3.3480 optimizer_step_ms=71.31
+[step 000223] saved chck_9M at 9,031,447 words
+[step 000247] saved chck_10M at 10,003,441 words
+[step 000250] train_loss=4.0170 total_loss=3.0771 optimizer_step_ms=71.45
+Epoch 1 train_loss=5.1794
+[step 000300] train_loss=3.7220 total_loss=2.7468 optimizer_step_ms=71.38
+[step 000350] train_loss=3.8115 total_loss=2.7866 optimizer_step_ms=71.44
+[step 000400] train_loss=3.5300 total_loss=2.5943 optimizer_step_ms=71.36
+[step 000450] train_loss=3.4452 total_loss=2.4622 optimizer_step_ms=71.50
+[step 000495] saved chck_20M at 20,027,133 words
+[step 000500] train_loss=3.4763 total_loss=2.4475 optimizer_step_ms=71.41
+[step 000500] val_loss=4.8416
+Epoch 2 train_loss=3.5870
+[step 000550] train_loss=3.3543 total_loss=2.3448 optimizer_step_ms=71.50
+[step 000600] train_loss=3.2970 total_loss=2.2969 optimizer_step_ms=71.41
+[step 000650] train_loss=3.3070 total_loss=2.2945 optimizer_step_ms=71.40
+[step 000700] train_loss=3.2220 total_loss=2.2146 optimizer_step_ms=71.32
+[step 000742] saved chck_30M at 30,030,574 words
+[step 000750] train_loss=3.1325 total_loss=2.1550 optimizer_step_ms=71.40
+Epoch 3 train_loss=3.2651
+[step 000800] train_loss=3.0659 total_loss=2.0629 optimizer_step_ms=71.42
+[step 000850] train_loss=3.0923 total_loss=2.0982 optimizer_step_ms=71.39
+[step 000900] train_loss=3.0879 total_loss=2.0838 optimizer_step_ms=71.41
+[step 000950] train_loss=3.1006 total_loss=2.0737 optimizer_step_ms=71.42
+[step 000989] saved chck_40M at 40,034,015 words
+[step 001000] train_loss=2.9868 total_loss=1.9881 optimizer_step_ms=71.43
+[step 001000] val_loss=4.3403
+Epoch 4 train_loss=3.0559
+[step 001050] train_loss=2.8557 total_loss=1.8904 optimizer_step_ms=71.57
+[step 001100] train_loss=2.9704 total_loss=1.9699 optimizer_step_ms=71.30
+[step 001150] train_loss=2.8677 total_loss=1.8918 optimizer_step_ms=71.35
+[step 001200] train_loss=2.9169 total_loss=1.9115 optimizer_step_ms=71.26
+[step 001236] saved chck_50M at 50,037,457 words
+[step 001250] train_loss=2.9603 total_loss=1.9270 optimizer_step_ms=71.40
+Epoch 5 train_loss=2.9211
+[step 001300] train_loss=2.8631 total_loss=1.8327 optimizer_step_ms=71.46
+[step 001350] train_loss=2.8072 total_loss=1.8214 optimizer_step_ms=71.33
+[step 001400] train_loss=2.8365 total_loss=1.8471 optimizer_step_ms=71.34
+[step 001450] train_loss=2.9006 total_loss=1.8733 optimizer_step_ms=71.34
+[step 001482] saved chck_60M at 60,000,399 words
+[step 001500] train_loss=2.7346 total_loss=1.7670 optimizer_step_ms=71.31
+[step 001500] val_loss=4.1276
+[step 001550] train_loss=2.7492 total_loss=1.7589 optimizer_step_ms=71.33
+Epoch 6 train_loss=2.8092
+[step 001600] train_loss=2.7233 total_loss=1.7506 optimizer_step_ms=71.33
+[step 001650] train_loss=2.7743 total_loss=1.7893 optimizer_step_ms=71.33
+[step 001700] train_loss=2.7104 total_loss=1.7342 optimizer_step_ms=71.33
+[step 001729] saved chck_70M at 70,003,840 words
+[step 001750] train_loss=2.7063 total_loss=1.7185 optimizer_step_ms=71.35
+[step 001800] train_loss=2.6656 total_loss=1.6975 optimizer_step_ms=71.34
+Epoch 7 train_loss=2.7166
+[step 001850] train_loss=2.6858 total_loss=1.7109 optimizer_step_ms=71.33
+[step 001900] train_loss=2.6135 total_loss=1.6591 optimizer_step_ms=71.30
+[step 001950] train_loss=2.6851 total_loss=1.7160 optimizer_step_ms=71.32
+[step 001976] saved chck_80M at 80,007,281 words
+[step 002000] train_loss=2.6387 total_loss=1.6651 optimizer_step_ms=71.37
+[step 002000] val_loss=4.0173
+[step 002050] train_loss=2.6180 total_loss=1.6622 optimizer_step_ms=71.32
+Epoch 8 train_loss=2.6411
+[step 002100] train_loss=2.5995 total_loss=1.6576 optimizer_step_ms=71.32
+[step 002150] train_loss=2.6259 total_loss=1.6581 optimizer_step_ms=71.31
+[step 002200] train_loss=2.6025 total_loss=1.6421 optimizer_step_ms=71.31
+[step 002223] saved chck_90M at 90,010,723 words
+[step 002250] train_loss=2.5959 total_loss=1.6459 optimizer_step_ms=71.31
+[step 002300] train_loss=2.5177 total_loss=1.5964 optimizer_step_ms=71.31
+Epoch 9 train_loss=2.5852
+[step 002350] train_loss=2.4501 total_loss=1.5517 optimizer_step_ms=71.41
+[step 002400] train_loss=2.5488 total_loss=1.6138 optimizer_step_ms=71.31
+[step 002450] train_loss=2.5711 total_loss=1.6237 optimizer_step_ms=71.31
+[step 002470] saved chck_100M at 100,014,164 words
+[step 002500] train_loss=2.5884 total_loss=1.6407 optimizer_step_ms=71.33
+[step 002500] val_loss=3.9885
+[step 002550] train_loss=2.5711 total_loss=1.6297 optimizer_step_ms=71.32
+Epoch 10 train_loss=2.5566
