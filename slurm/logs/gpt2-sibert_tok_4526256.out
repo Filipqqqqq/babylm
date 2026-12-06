@@ -1,0 +1,515 @@
+Sun Dec  6 19:10:05 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     Off |   00000000:4B:00.0 Off |                    0 |
+|  0%   26C    P8             21W /  300W |      62MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1531      G   /usr/libexec/Xorg                        51MiB |
++-----------------------------------------------------------------------------------------+
+Output dir: /home/trungh/babylm-baby-steps-runs/training/gpt2_sibert_tok_seed42
+Words/token conversion: words_per_token=0.617977
+Data format: token_shards
+Train shard blocks: 2,068
+Val shard blocks: 122
+Model architecture: gpt2
+Liger kernel applied: False
+Model parameters: 98,032,128
+Optimizer: adamw
+AdamW decayed tensors: 50
+AdamW non-decayed tensors: 98
+Using fused AdamW: False
+[step 000050] train_loss=8.1442 optimizer_step_ms=15.66
+[step 000100] train_loss=6.9322 optimizer_step_ms=14.61
+[step 000150] train_loss=5.9264 optimizer_step_ms=14.66
+[step 000198] saved chck_1M at 1,002,369 words
+[step 000200] train_loss=5.2894 optimizer_step_ms=14.61
+[step 000250] train_loss=5.2051 optimizer_step_ms=14.63
+[step 000300] train_loss=4.5232 optimizer_step_ms=14.61
+[step 000350] train_loss=4.8542 optimizer_step_ms=14.60
+[step 000396] saved chck_2M at 2,004,738 words
+[step 000400] train_loss=4.3340 optimizer_step_ms=14.68
+[step 000450] train_loss=4.4675 optimizer_step_ms=14.60
+[step 000500] train_loss=4.8199 optimizer_step_ms=14.62
+[step 000500] val_loss=5.6019
+[step 000550] train_loss=4.3632 optimizer_step_ms=14.61
+[step 000593] saved chck_3M at 3,002,045 words
+[step 000600] train_loss=4.4095 optimizer_step_ms=14.61
+[step 000650] train_loss=4.2851 optimizer_step_ms=14.65
+[step 000700] train_loss=4.5709 optimizer_step_ms=14.61
+[step 000750] train_loss=4.3004 optimizer_step_ms=14.62
+[step 000791] saved chck_4M at 4,004,414 words
+[step 000800] train_loss=4.3919 optimizer_step_ms=14.66
+[step 000850] train_loss=4.2603 optimizer_step_ms=14.61
+[step 000900] train_loss=4.4663 optimizer_step_ms=14.67
+[step 000950] train_loss=4.1363 optimizer_step_ms=14.61
+[step 000988] saved chck_5M at 5,001,721 words
+[step 001000] train_loss=4.2643 optimizer_step_ms=14.65
+[step 001000] val_loss=5.3244
+[step 001050] train_loss=4.4074 optimizer_step_ms=14.61
+[step 001100] train_loss=4.3024 optimizer_step_ms=14.61
+[step 001150] train_loss=4.0710 optimizer_step_ms=14.64
+[step 001186] saved chck_6M at 6,004,090 words
+[step 001200] train_loss=4.0788 optimizer_step_ms=14.62
+[step 001250] train_loss=4.0434 optimizer_step_ms=14.63
+[step 001300] train_loss=3.9630 optimizer_step_ms=14.61
+[step 001350] train_loss=3.9183 optimizer_step_ms=14.61
+[step 001383] saved chck_7M at 7,001,396 words
+[step 001400] train_loss=4.2779 optimizer_step_ms=14.66
+[step 001450] train_loss=4.0651 optimizer_step_ms=14.62
+[step 001500] train_loss=4.1788 optimizer_step_ms=14.63
+[step 001500] val_loss=5.2588
+[step 001550] train_loss=4.0710 optimizer_step_ms=14.61
+[step 001581] saved chck_8M at 8,003,766 words
+[step 001600] train_loss=4.0222 optimizer_step_ms=14.61
+[step 001650] train_loss=3.9637 optimizer_step_ms=14.66
+[step 001700] train_loss=4.1391 optimizer_step_ms=14.61
+[step 001750] train_loss=3.9941 optimizer_step_ms=14.62
+[step 001778] saved chck_9M at 9,001,072 words
+[step 001800] train_loss=3.9412 optimizer_step_ms=14.61
+[step 001850] train_loss=4.0242 optimizer_step_ms=14.62
+[step 001900] train_loss=3.9082 optimizer_step_ms=14.61
+[step 001950] train_loss=4.2900 optimizer_step_ms=14.64
+[step 001976] saved chck_10M at 10,003,441 words
+[step 002000] train_loss=3.9066 optimizer_step_ms=14.63
+[step 002000] val_loss=5.1989
+[step 002050] train_loss=3.7499 optimizer_step_ms=14.62
+Epoch 1 train_loss=4.4611
+[step 002100] train_loss=4.3769 optimizer_step_ms=14.62
+[step 002150] train_loss=3.7293 optimizer_step_ms=14.61
+[step 002200] train_loss=4.0678 optimizer_step_ms=14.65
+[step 002250] train_loss=4.1816 optimizer_step_ms=14.61
+[step 002300] train_loss=3.8917 optimizer_step_ms=14.62
+[step 002350] train_loss=3.7225 optimizer_step_ms=14.61
+[step 002400] train_loss=3.6394 optimizer_step_ms=14.62
+[step 002450] train_loss=3.9080 optimizer_step_ms=14.63
+[step 002500] train_loss=3.8867 optimizer_step_ms=14.61
+[step 002500] val_loss=5.1403
+[step 002550] train_loss=3.8115 optimizer_step_ms=14.62
+[step 002600] train_loss=3.8475 optimizer_step_ms=14.60
+[step 002650] train_loss=3.9923 optimizer_step_ms=14.61
+[step 002700] train_loss=3.8549 optimizer_step_ms=14.61
+[step 002750] train_loss=3.6445 optimizer_step_ms=14.63
+[step 002800] train_loss=3.5010 optimizer_step_ms=14.62
+[step 002850] train_loss=3.8304 optimizer_step_ms=14.61
+[step 002900] train_loss=3.9067 optimizer_step_ms=14.61
+[step 002950] train_loss=3.8390 optimizer_step_ms=14.62
+[step 003000] train_loss=3.9065 optimizer_step_ms=14.75
+[step 003000] val_loss=5.0829
+[step 003050] train_loss=3.8764 optimizer_step_ms=14.61
+[step 003100] train_loss=3.7293 optimizer_step_ms=14.63
+[step 003150] train_loss=3.4851 optimizer_step_ms=14.61
+[step 003200] train_loss=3.8420 optimizer_step_ms=14.62
+[step 003250] train_loss=4.0441 optimizer_step_ms=14.62
+[step 003300] train_loss=3.7072 optimizer_step_ms=14.61
+[step 003350] train_loss=3.8285 optimizer_step_ms=14.62
+[step 003400] train_loss=3.8993 optimizer_step_ms=14.61
+[step 003450] train_loss=3.6799 optimizer_step_ms=14.61
+[step 003500] train_loss=4.0483 optimizer_step_ms=14.61
+[step 003500] val_loss=4.9587
+[step 003550] train_loss=3.5246 optimizer_step_ms=14.61
+[step 003600] train_loss=3.9467 optimizer_step_ms=14.62
+[step 003650] train_loss=3.8632 optimizer_step_ms=14.62
+[step 003700] train_loss=3.7543 optimizer_step_ms=14.61
+[step 003750] train_loss=3.9518 optimizer_step_ms=14.61
+[step 003800] train_loss=3.8518 optimizer_step_ms=14.63
+[step 003850] train_loss=3.9606 optimizer_step_ms=14.61
+[step 003900] train_loss=3.4990 optimizer_step_ms=14.62
+[step 003950] train_loss=3.4408 optimizer_step_ms=14.61
+[step 003951] saved chck_20M at 20,001,820 words
+[step 004000] train_loss=3.7182 optimizer_step_ms=14.61
+[step 004000] val_loss=4.8973
+[step 004050] train_loss=3.8655 optimizer_step_ms=14.63
+[step 004100] train_loss=3.7381 optimizer_step_ms=14.61
+Epoch 2 train_loss=3.8150
+[step 004150] train_loss=3.9500 optimizer_step_ms=14.61
+[step 004200] train_loss=3.4734 optimizer_step_ms=14.61
+[step 004250] train_loss=3.5549 optimizer_step_ms=14.61
+[step 004300] train_loss=3.9351 optimizer_step_ms=14.61
+[step 004350] train_loss=3.5025 optimizer_step_ms=14.62
+[step 004400] train_loss=3.7013 optimizer_step_ms=14.61
+[step 004450] train_loss=3.5803 optimizer_step_ms=14.62
+[step 004500] train_loss=3.3294 optimizer_step_ms=14.61
+[step 004500] val_loss=4.8768
+[step 004550] train_loss=3.3982 optimizer_step_ms=14.61
+[step 004600] train_loss=3.7269 optimizer_step_ms=14.62
+[step 004650] train_loss=3.4591 optimizer_step_ms=14.60
+[step 004700] train_loss=3.5065 optimizer_step_ms=14.61
+[step 004750] train_loss=3.7856 optimizer_step_ms=14.60
+[step 004800] train_loss=3.6965 optimizer_step_ms=14.61
+[step 004850] train_loss=3.7587 optimizer_step_ms=14.61
+[step 004900] train_loss=3.4951 optimizer_step_ms=14.62
+[step 004950] train_loss=3.2842 optimizer_step_ms=14.62
+[step 005000] train_loss=3.7438 optimizer_step_ms=14.60
+[step 005000] val_loss=4.7974
+[step 005050] train_loss=3.5358 optimizer_step_ms=14.61
+[step 005100] train_loss=3.4526 optimizer_step_ms=14.61
+[step 005150] train_loss=3.4539 optimizer_step_ms=14.62
+[step 005200] train_loss=3.4500 optimizer_step_ms=14.61
+[step 005250] train_loss=3.5911 optimizer_step_ms=14.62
+[step 005300] train_loss=3.3455 optimizer_step_ms=14.61
+[step 005350] train_loss=3.3665 optimizer_step_ms=14.61
+[step 005400] train_loss=3.7491 optimizer_step_ms=14.62
+[step 005450] train_loss=3.5564 optimizer_step_ms=14.61
+[step 005500] train_loss=3.4807 optimizer_step_ms=14.63
+[step 005500] val_loss=4.7125
+[step 005550] train_loss=3.4750 optimizer_step_ms=14.61
+[step 005600] train_loss=3.2612 optimizer_step_ms=14.61
+[step 005650] train_loss=3.6886 optimizer_step_ms=14.61
+[step 005700] train_loss=3.1099 optimizer_step_ms=14.62
+[step 005750] train_loss=3.5974 optimizer_step_ms=14.62
+[step 005800] train_loss=3.6253 optimizer_step_ms=14.61
+[step 005850] train_loss=3.3545 optimizer_step_ms=14.62
+[step 005900] train_loss=3.3450 optimizer_step_ms=14.61
+[step 005926] saved chck_30M at 30,000,199 words
+[step 005950] train_loss=3.3894 optimizer_step_ms=14.63
+[step 006000] train_loss=3.5982 optimizer_step_ms=14.61
+[step 006000] val_loss=4.6537
+[step 006050] train_loss=3.3854 optimizer_step_ms=14.63
+[step 006100] train_loss=3.3926 optimizer_step_ms=14.61
+[step 006150] train_loss=3.7203 optimizer_step_ms=14.61
+[step 006200] train_loss=3.3606 optimizer_step_ms=14.63
+Epoch 3 train_loss=3.5203
+[step 006250] train_loss=3.5893 optimizer_step_ms=14.61
+[step 006300] train_loss=3.2219 optimizer_step_ms=14.62
+[step 006350] train_loss=3.5230 optimizer_step_ms=14.60
+[step 006400] train_loss=3.2777 optimizer_step_ms=14.61
+[step 006450] train_loss=3.2931 optimizer_step_ms=14.61
+[step 006500] train_loss=3.6417 optimizer_step_ms=14.62
+[step 006500] val_loss=4.5956
+[step 006550] train_loss=3.5397 optimizer_step_ms=14.62
+[step 006600] train_loss=3.3670 optimizer_step_ms=14.61
+[step 006650] train_loss=3.4303 optimizer_step_ms=14.61
+[step 006700] train_loss=3.3853 optimizer_step_ms=14.61
+[step 006750] train_loss=3.2489 optimizer_step_ms=14.62
+[step 006800] train_loss=3.2421 optimizer_step_ms=14.61
+[step 006850] train_loss=3.0603 optimizer_step_ms=14.62
+[step 006900] train_loss=3.4691 optimizer_step_ms=14.61
+[step 006950] train_loss=3.2784 optimizer_step_ms=14.61
+[step 007000] train_loss=3.2141 optimizer_step_ms=14.62
+[step 007000] val_loss=4.5756
+[step 007050] train_loss=3.5568 optimizer_step_ms=14.61
+[step 007100] train_loss=3.2317 optimizer_step_ms=14.62
+[step 007150] train_loss=3.4764 optimizer_step_ms=14.61
+[step 007200] train_loss=2.9824 optimizer_step_ms=14.61
+[step 007250] train_loss=3.0409 optimizer_step_ms=14.61
+[step 007300] train_loss=3.2447 optimizer_step_ms=14.62
+[step 007350] train_loss=3.2376 optimizer_step_ms=14.64
+[step 007400] train_loss=3.1384 optimizer_step_ms=14.61
+[step 007450] train_loss=3.6454 optimizer_step_ms=14.61
+[step 007500] train_loss=3.4990 optimizer_step_ms=14.61
+[step 007500] val_loss=4.5446
+[step 007550] train_loss=3.3391 optimizer_step_ms=14.62
+[step 007600] train_loss=3.1976 optimizer_step_ms=14.61
+[step 007650] train_loss=3.1243 optimizer_step_ms=14.61
+[step 007700] train_loss=3.1211 optimizer_step_ms=14.61
+[step 007750] train_loss=3.5328 optimizer_step_ms=14.62
+[step 007800] train_loss=3.3752 optimizer_step_ms=14.62
+[step 007850] train_loss=3.3405 optimizer_step_ms=14.61
+[step 007900] train_loss=3.2831 optimizer_step_ms=14.61
+[step 007902] saved chck_40M at 40,003,641 words
+[step 007950] train_loss=3.2415 optimizer_step_ms=14.62
+[step 008000] train_loss=3.4769 optimizer_step_ms=14.61
+[step 008000] val_loss=4.5014
+[step 008050] train_loss=3.3169 optimizer_step_ms=14.61
+[step 008100] train_loss=3.2566 optimizer_step_ms=14.62
+[step 008150] train_loss=3.1649 optimizer_step_ms=14.61
+[step 008200] train_loss=2.7536 optimizer_step_ms=14.61
+[step 008250] train_loss=3.1924 optimizer_step_ms=14.61
+Epoch 4 train_loss=3.3022
+[step 008300] train_loss=3.2815 optimizer_step_ms=14.61
+[step 008350] train_loss=3.1533 optimizer_step_ms=14.62
+[step 008400] train_loss=3.3812 optimizer_step_ms=14.61
+[step 008450] train_loss=3.2090 optimizer_step_ms=14.61
+[step 008500] train_loss=3.2380 optimizer_step_ms=14.61
+[step 008500] val_loss=4.4864
+[step 008550] train_loss=3.1282 optimizer_step_ms=14.61
+[step 008600] train_loss=2.8739 optimizer_step_ms=14.62
+[step 008650] train_loss=3.6010 optimizer_step_ms=14.61
+[step 008700] train_loss=3.3821 optimizer_step_ms=14.61
+[step 008750] train_loss=3.0996 optimizer_step_ms=14.61
+[step 008800] train_loss=3.1529 optimizer_step_ms=14.61
+[step 008850] train_loss=3.2826 optimizer_step_ms=14.61
+[step 008900] train_loss=3.2883 optimizer_step_ms=14.63
+[step 008950] train_loss=3.4619 optimizer_step_ms=14.61
+[step 009000] train_loss=3.4037 optimizer_step_ms=14.61
+[step 009000] val_loss=4.4404
+[step 009050] train_loss=3.1155 optimizer_step_ms=14.61
+[step 009100] train_loss=3.0387 optimizer_step_ms=14.61
+[step 009150] train_loss=3.1359 optimizer_step_ms=14.62
+[step 009200] train_loss=3.3610 optimizer_step_ms=14.61
+[step 009250] train_loss=3.1921 optimizer_step_ms=14.63
+[step 009300] train_loss=3.2849 optimizer_step_ms=14.61
+[step 009350] train_loss=2.9230 optimizer_step_ms=37.50
+[step 009400] train_loss=3.1878 optimizer_step_ms=14.62
+[step 009450] train_loss=2.7906 optimizer_step_ms=14.61
+[step 009500] train_loss=3.1374 optimizer_step_ms=14.61
+[step 009500] val_loss=4.4340
+[step 009550] train_loss=3.0485 optimizer_step_ms=14.61
+[step 009600] train_loss=3.1238 optimizer_step_ms=14.61
+[step 009650] train_loss=3.1843 optimizer_step_ms=14.61
+[step 009700] train_loss=2.9041 optimizer_step_ms=14.62
+[step 009750] train_loss=3.0437 optimizer_step_ms=14.61
+[step 009800] train_loss=3.1481 optimizer_step_ms=14.61
+[step 009850] train_loss=2.9277 optimizer_step_ms=14.61
+[step 009877] saved chck_50M at 50,002,020 words
+[step 009900] train_loss=3.0394 optimizer_step_ms=14.62
+[step 009950] train_loss=3.1452 optimizer_step_ms=14.62
+[step 010000] train_loss=3.1030 optimizer_step_ms=14.62
+[step 010000] val_loss=4.4134
+[step 010050] train_loss=3.1133 optimizer_step_ms=14.61
+[step 010100] train_loss=3.3215 optimizer_step_ms=14.61
+[step 010150] train_loss=2.9673 optimizer_step_ms=14.61
+[step 010200] train_loss=3.1491 optimizer_step_ms=14.62
+[step 010250] train_loss=3.0262 optimizer_step_ms=14.61
+[step 010300] train_loss=2.8795 optimizer_step_ms=14.61
+Epoch 5 train_loss=3.1503
+[step 010350] train_loss=2.9599 optimizer_step_ms=14.61
+[step 010400] train_loss=3.2751 optimizer_step_ms=14.61
+[step 010450] train_loss=3.1991 optimizer_step_ms=14.61
+[step 010500] train_loss=3.0837 optimizer_step_ms=14.62
+[step 010500] val_loss=4.4231
+[step 010550] train_loss=3.0034 optimizer_step_ms=14.61
+[step 010600] train_loss=3.2790 optimizer_step_ms=14.61
+[step 010650] train_loss=3.1371 optimizer_step_ms=14.61
+[step 010700] train_loss=3.1401 optimizer_step_ms=14.61
+[step 010750] train_loss=2.9979 optimizer_step_ms=14.62
+[step 010800] train_loss=2.7865 optimizer_step_ms=14.61
+[step 010850] train_loss=3.2058 optimizer_step_ms=14.61
+[step 010900] train_loss=3.1088 optimizer_step_ms=14.61
+[step 010950] train_loss=3.0083 optimizer_step_ms=14.61
+[step 011000] train_loss=3.1852 optimizer_step_ms=14.63
+[step 011000] val_loss=4.3651
+[step 011050] train_loss=3.1192 optimizer_step_ms=14.61
+[step 011100] train_loss=2.8711 optimizer_step_ms=14.61
+[step 011150] train_loss=2.9825 optimizer_step_ms=14.62
+[step 011200] train_loss=3.0716 optimizer_step_ms=14.61
+[step 011250] train_loss=2.6410 optimizer_step_ms=14.61
+[step 011300] train_loss=3.0492 optimizer_step_ms=14.64
+[step 011350] train_loss=3.1560 optimizer_step_ms=14.61
+[step 011400] train_loss=3.0039 optimizer_step_ms=14.61
+[step 011450] train_loss=3.1063 optimizer_step_ms=14.61
+[step 011500] train_loss=3.0345 optimizer_step_ms=14.61
+[step 011500] val_loss=4.3704
+[step 011550] train_loss=3.0493 optimizer_step_ms=14.62
+[step 011600] train_loss=3.1305 optimizer_step_ms=14.61
+[step 011650] train_loss=2.9765 optimizer_step_ms=14.61
+[step 011700] train_loss=2.9248 optimizer_step_ms=14.65
+[step 011750] train_loss=3.0211 optimizer_step_ms=14.60
+[step 011800] train_loss=3.3189 optimizer_step_ms=14.62
+[step 011850] train_loss=3.2653 optimizer_step_ms=14.62
+[step 011852] saved chck_60M at 60,000,399 words
+[step 011900] train_loss=3.1205 optimizer_step_ms=14.62
+[step 011950] train_loss=2.8522 optimizer_step_ms=14.62
+[step 012000] train_loss=2.9284 optimizer_step_ms=14.61
+[step 012000] val_loss=4.3623
+[step 012050] train_loss=2.9444 optimizer_step_ms=14.60
+[step 012100] train_loss=2.7008 optimizer_step_ms=14.61
+[step 012150] train_loss=3.0244 optimizer_step_ms=14.61
+[step 012200] train_loss=2.8772 optimizer_step_ms=14.61
+[step 012250] train_loss=2.9507 optimizer_step_ms=14.63
+[step 012300] train_loss=3.1691 optimizer_step_ms=14.61
+[step 012350] train_loss=2.9837 optimizer_step_ms=14.62
+[step 012400] train_loss=2.8775 optimizer_step_ms=14.61
+Epoch 6 train_loss=3.0360
+[step 012450] train_loss=2.9464 optimizer_step_ms=14.61
+[step 012500] train_loss=2.7164 optimizer_step_ms=14.61
+[step 012500] val_loss=4.3521
+[step 012550] train_loss=3.0526 optimizer_step_ms=14.61
+[step 012600] train_loss=3.1480 optimizer_step_ms=14.62
+[step 012650] train_loss=3.1152 optimizer_step_ms=14.61
+[step 012700] train_loss=2.8902 optimizer_step_ms=14.61
+[step 012750] train_loss=2.9045 optimizer_step_ms=14.61
+[step 012800] train_loss=3.0197 optimizer_step_ms=14.60
+[step 012850] train_loss=3.2249 optimizer_step_ms=14.61
+[step 012900] train_loss=2.8261 optimizer_step_ms=14.65
+[step 012950] train_loss=2.9107 optimizer_step_ms=14.61
+[step 013000] train_loss=2.9118 optimizer_step_ms=14.61
+[step 013000] val_loss=4.3106
+[step 013050] train_loss=2.9467 optimizer_step_ms=14.63
+[step 013100] train_loss=2.8143 optimizer_step_ms=14.61
+[step 013150] train_loss=3.0323 optimizer_step_ms=14.61
+[step 013200] train_loss=2.7319 optimizer_step_ms=14.61
+[step 013250] train_loss=3.0365 optimizer_step_ms=14.61
+[step 013300] train_loss=2.9838 optimizer_step_ms=14.61
+[step 013350] train_loss=2.9390 optimizer_step_ms=14.61
+[step 013400] train_loss=3.1169 optimizer_step_ms=14.61
+[step 013450] train_loss=2.8101 optimizer_step_ms=14.61
+[step 013500] train_loss=2.6234 optimizer_step_ms=14.61
+[step 013500] val_loss=4.3097
+[step 013550] train_loss=2.6421 optimizer_step_ms=14.61
+[step 013600] train_loss=2.7416 optimizer_step_ms=14.61
+[step 013650] train_loss=2.9263 optimizer_step_ms=14.61
+[step 013700] train_loss=2.9116 optimizer_step_ms=14.61
+[step 013750] train_loss=3.1029 optimizer_step_ms=14.60
+[step 013800] train_loss=2.9620 optimizer_step_ms=14.62
+[step 013828] saved chck_70M at 70,003,840 words
+[step 013850] train_loss=2.8581 optimizer_step_ms=14.61
+[step 013900] train_loss=3.0435 optimizer_step_ms=14.61
+[step 013950] train_loss=2.8190 optimizer_step_ms=14.60
+[step 014000] train_loss=2.9949 optimizer_step_ms=14.61
+[step 014000] val_loss=4.3095
+[step 014050] train_loss=3.3172 optimizer_step_ms=14.61
+[step 014100] train_loss=2.9746 optimizer_step_ms=14.62
+[step 014150] train_loss=3.0414 optimizer_step_ms=14.61
+[step 014200] train_loss=3.0333 optimizer_step_ms=14.61
+[step 014250] train_loss=2.9249 optimizer_step_ms=14.61
+[step 014300] train_loss=2.9009 optimizer_step_ms=14.61
+[step 014350] train_loss=2.9188 optimizer_step_ms=14.61
+[step 014400] train_loss=3.1960 optimizer_step_ms=14.61
+[step 014450] train_loss=2.8311 optimizer_step_ms=14.61
+Epoch 7 train_loss=2.9517
+[step 014500] train_loss=2.9276 optimizer_step_ms=14.61
+[step 014500] val_loss=4.3039
+[step 014550] train_loss=3.0369 optimizer_step_ms=14.61
+[step 014600] train_loss=3.0291 optimizer_step_ms=14.61
+[step 014650] train_loss=2.9430 optimizer_step_ms=14.61
+[step 014700] train_loss=2.8703 optimizer_step_ms=14.61
+[step 014750] train_loss=2.8942 optimizer_step_ms=14.60
+[step 014800] train_loss=2.8597 optimizer_step_ms=14.61
+[step 014850] train_loss=3.0806 optimizer_step_ms=14.61
+[step 014900] train_loss=2.7031 optimizer_step_ms=14.61
+[step 014950] train_loss=2.9356 optimizer_step_ms=14.62
+[step 015000] train_loss=3.0262 optimizer_step_ms=14.61
+[step 015000] val_loss=4.2877
+[step 015050] train_loss=2.7842 optimizer_step_ms=14.61
+[step 015100] train_loss=2.8906 optimizer_step_ms=14.61
+[step 015150] train_loss=3.0710 optimizer_step_ms=14.61
+[step 015200] train_loss=2.9669 optimizer_step_ms=14.61
+[step 015250] train_loss=2.9588 optimizer_step_ms=14.61
+[step 015300] train_loss=3.1972 optimizer_step_ms=14.61
+[step 015350] train_loss=2.8480 optimizer_step_ms=14.61
+[step 015400] train_loss=2.7719 optimizer_step_ms=14.61
+[step 015450] train_loss=2.6857 optimizer_step_ms=14.61
+[step 015500] train_loss=2.8218 optimizer_step_ms=14.61
+[step 015500] val_loss=4.2646
+[step 015550] train_loss=2.7687 optimizer_step_ms=14.61
+[step 015600] train_loss=2.8794 optimizer_step_ms=14.61
+[step 015650] train_loss=3.1271 optimizer_step_ms=14.61
+[step 015700] train_loss=2.8029 optimizer_step_ms=14.61
+[step 015750] train_loss=2.7485 optimizer_step_ms=14.61
+[step 015800] train_loss=2.8370 optimizer_step_ms=14.61
+[step 015803] saved chck_80M at 80,002,219 words
+[step 015850] train_loss=2.7339 optimizer_step_ms=14.62
+[step 015900] train_loss=2.7909 optimizer_step_ms=14.61
+[step 015950] train_loss=2.9215 optimizer_step_ms=14.61
+[step 016000] train_loss=2.6763 optimizer_step_ms=14.61
+[step 016000] val_loss=4.2835
+[step 016050] train_loss=3.0388 optimizer_step_ms=14.61
+[step 016100] train_loss=3.1395 optimizer_step_ms=14.61
+[step 016150] train_loss=2.9066 optimizer_step_ms=14.61
+[step 016200] train_loss=2.7643 optimizer_step_ms=14.61
+[step 016250] train_loss=2.8882 optimizer_step_ms=14.61
+[step 016300] train_loss=2.8699 optimizer_step_ms=14.61
+[step 016350] train_loss=3.0388 optimizer_step_ms=14.61
+[step 016400] train_loss=2.5805 optimizer_step_ms=14.61
+[step 016450] train_loss=2.9697 optimizer_step_ms=14.61
+[step 016500] train_loss=2.7836 optimizer_step_ms=14.61
+[step 016500] val_loss=4.2763
+Epoch 8 train_loss=2.8933
+[step 016550] train_loss=2.9352 optimizer_step_ms=14.60
+[step 016600] train_loss=2.8355 optimizer_step_ms=14.61
+[step 016650] train_loss=2.7529 optimizer_step_ms=14.62
+[step 016700] train_loss=2.8025 optimizer_step_ms=14.61
+[step 016750] train_loss=3.0602 optimizer_step_ms=14.61
+[step 016800] train_loss=2.7899 optimizer_step_ms=14.61
+[step 016850] train_loss=3.0076 optimizer_step_ms=14.61
+[step 016900] train_loss=2.7729 optimizer_step_ms=14.60
+[step 016950] train_loss=2.6857 optimizer_step_ms=14.61
+[step 017000] train_loss=2.9955 optimizer_step_ms=14.62
+[step 017000] val_loss=4.2743
+[step 017050] train_loss=2.7391 optimizer_step_ms=14.62
+[step 017100] train_loss=2.8013 optimizer_step_ms=14.61
+[step 017150] train_loss=2.9109 optimizer_step_ms=14.61
+[step 017200] train_loss=2.8267 optimizer_step_ms=14.61
+[step 017250] train_loss=3.1536 optimizer_step_ms=14.61
+[step 017300] train_loss=2.9884 optimizer_step_ms=14.61
+[step 017350] train_loss=2.6574 optimizer_step_ms=14.61
+[step 017400] train_loss=2.8110 optimizer_step_ms=14.61
+[step 017450] train_loss=2.7187 optimizer_step_ms=14.61
+[step 017500] train_loss=2.8010 optimizer_step_ms=14.62
+[step 017500] val_loss=4.2724
+[step 017550] train_loss=2.7147 optimizer_step_ms=14.61
+[step 017600] train_loss=3.0783 optimizer_step_ms=14.61
+[step 017650] train_loss=2.7216 optimizer_step_ms=14.60
+[step 017700] train_loss=2.7457 optimizer_step_ms=14.61
+[step 017750] train_loss=2.8932 optimizer_step_ms=14.61
+[step 017778] saved chck_90M at 90,000,598 words
+[step 017800] train_loss=2.6649 optimizer_step_ms=14.61
+[step 017850] train_loss=2.9540 optimizer_step_ms=14.62
+[step 017900] train_loss=2.9275 optimizer_step_ms=14.61
+[step 017950] train_loss=3.0815 optimizer_step_ms=14.61
+[step 018000] train_loss=2.6541 optimizer_step_ms=14.61
+[step 018000] val_loss=4.2676
+[step 018050] train_loss=2.8641 optimizer_step_ms=14.62
+[step 018100] train_loss=2.7780 optimizer_step_ms=14.61
+[step 018150] train_loss=2.8698 optimizer_step_ms=14.61
+[step 018200] train_loss=2.8340 optimizer_step_ms=14.62
+[step 018250] train_loss=2.8192 optimizer_step_ms=14.61
+[step 018300] train_loss=2.6752 optimizer_step_ms=14.61
+[step 018350] train_loss=3.0085 optimizer_step_ms=14.61
+[step 018400] train_loss=2.6584 optimizer_step_ms=14.61
+[step 018450] train_loss=3.0103 optimizer_step_ms=14.61
+[step 018500] train_loss=3.0918 optimizer_step_ms=14.61
+[step 018500] val_loss=4.2597
+[step 018550] train_loss=2.8993 optimizer_step_ms=14.61
+[step 018600] train_loss=3.0814 optimizer_step_ms=14.61
+Epoch 9 train_loss=2.8587
+[step 018650] train_loss=2.6201 optimizer_step_ms=14.61
+[step 018700] train_loss=2.8514 optimizer_step_ms=14.61
+[step 018750] train_loss=2.8586 optimizer_step_ms=14.61
+[step 018800] train_loss=3.0095 optimizer_step_ms=14.61
+[step 018850] train_loss=2.9891 optimizer_step_ms=14.60
+[step 018900] train_loss=2.8036 optimizer_step_ms=14.61
+[step 018950] train_loss=2.7836 optimizer_step_ms=14.61
+[step 019000] train_loss=2.7244 optimizer_step_ms=14.61
+[step 019000] val_loss=4.2618
+[step 019050] train_loss=2.7577 optimizer_step_ms=14.60
+[step 019100] train_loss=2.8297 optimizer_step_ms=14.62
+[step 019150] train_loss=3.1242 optimizer_step_ms=14.61
+[step 019200] train_loss=2.5875 optimizer_step_ms=14.61
+[step 019250] train_loss=2.6915 optimizer_step_ms=14.60
+[step 019300] train_loss=2.7135 optimizer_step_ms=14.61
+[step 019350] train_loss=2.7593 optimizer_step_ms=14.61
+[step 019400] train_loss=2.5998 optimizer_step_ms=14.61
+[step 019450] train_loss=2.9350 optimizer_step_ms=14.61
+[step 019500] train_loss=2.8192 optimizer_step_ms=14.61
+[step 019500] val_loss=4.2601
+[step 019550] train_loss=2.9977 optimizer_step_ms=14.61
+[step 019600] train_loss=2.7754 optimizer_step_ms=14.61
+[step 019650] train_loss=2.8733 optimizer_step_ms=14.61
+[step 019700] train_loss=2.8807 optimizer_step_ms=14.60
+[step 019750] train_loss=2.8007 optimizer_step_ms=14.61
+[step 019754] saved chck_100M at 100,004,039 words
+[step 019800] train_loss=2.7620 optimizer_step_ms=14.61
+[step 019850] train_loss=3.0256 optimizer_step_ms=14.62
+[step 019900] train_loss=2.8425 optimizer_step_ms=14.60
+[step 019950] train_loss=3.1404 optimizer_step_ms=14.60
+[step 020000] train_loss=2.7295 optimizer_step_ms=14.60
+[step 020000] val_loss=4.2626
+[step 020050] train_loss=2.7032 optimizer_step_ms=14.61
+[step 020100] train_loss=2.8472 optimizer_step_ms=14.61
+[step 020150] train_loss=2.8102 optimizer_step_ms=14.61
+[step 020200] train_loss=2.8422 optimizer_step_ms=14.61
+[step 020250] train_loss=2.8356 optimizer_step_ms=14.61
+[step 020300] train_loss=3.0178 optimizer_step_ms=14.60
+[step 020350] train_loss=2.9026 optimizer_step_ms=14.60
+[step 020400] train_loss=2.6715 optimizer_step_ms=14.60
+[step 020450] train_loss=2.7687 optimizer_step_ms=14.60
+[step 020500] train_loss=3.0029 optimizer_step_ms=14.61
+[step 020500] val_loss=4.2622
+[step 020550] train_loss=2.8895 optimizer_step_ms=14.61
+[step 020600] train_loss=3.0123 optimizer_step_ms=14.61
+[step 020650] train_loss=2.9148 optimizer_step_ms=14.60
+Epoch 10 train_loss=2.8436
