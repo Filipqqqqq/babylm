@@ -50,6 +50,8 @@ def _is_muon_eligible(name: str, param: torch.nn.Parameter) -> bool:
         return False
     if _is_embedding_or_head(name):
         return False
+    if "dwa_modules" in name:
+        return False
     return True
 
 
