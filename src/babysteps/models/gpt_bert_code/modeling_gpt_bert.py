@@ -63,8 +63,15 @@ class DWAModules(torch.nn.Module):
         assert self.accumulator is not None, "init_accumulator(x) needs to be called first"
         self.accumulator = apply_inplace_set(self.accumulator, block_idx + 1, x)
         # weights = self.scorers[block_idx](x)
-        h = F.layer_norm(x, x.shape[-1:])
-        weights = self.scorers[block_idx](h)
+        # h = F.layer_norm(x, x.shape[-1:])
+        # weights = self.scorers[block_idx](h)
+
+        with torch.autocast(device_type=x.device.type, enabled=False):
+            h = F.layer_norm(x.float(), x.shape[-1:])
+            weights = self.scorers[block_idx](h)
+
+        weights = weights.to(x.dtype)
+        
         return torch.einsum("tbn,ntbh->tbh", weights, self.accumulator[1])
 
 
