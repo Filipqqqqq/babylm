@@ -68,7 +68,11 @@ class DWAModules(torch.nn.Module):
 
         with torch.autocast(device_type=x.device.type, enabled=False):
             h = F.layer_norm(x.float(), x.shape[-1:])
-            weights = self.scorers[block_idx](h)
+            # weights = self.scorers[block_idx](h)
+
+            scorer = self.scorers[block_idx]
+            delta = F.linear(h, scorer.weight)               # per word adjustment, no bias
+            weights = scorer.bias + 0.2 * torch.tanh(delta)  # adjustment can never exceed ±0.2
 
         weights = weights.to(x.dtype)
         

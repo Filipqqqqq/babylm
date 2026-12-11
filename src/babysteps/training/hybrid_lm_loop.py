@@ -1675,6 +1675,21 @@ def train_hybrid_lm(
                             spatial_auxiliary_loss_weight * spatial_auxiliary_loss
                         )
                     accelerator.backward(weighted_spatial_auxiliary_loss)
+                # if gradient_clip_norm and accelerator.sync_gradients:
+                #     clip_parameters = model.parameters()
+                #     if nextlat_dynamics is not None:
+                #         clip_parameters = chain(
+                #             clip_parameters,
+                #             nextlat_dynamics.parameters(),
+                #         )
+                #     accelerator.clip_grad_norm_(clip_parameters, gradient_clip_norm)
+                # optimizer.step()
+                # if scheduler is not None and accelerator.sync_gradients:
+                #     scheduler.step()
+                # optimizer.zero_grad(set_to_none=True)
+                # if accelerator.sync_gradients and tail_averager is not None:
+                #     tail_averager.update(
+                grad_is_finite = True
                 if gradient_clip_norm and accelerator.sync_gradients:
                     clip_parameters = model.parameters()
                     if nextlat_dynamics is not None:
@@ -1682,12 +1697,19 @@ def train_hybrid_lm(
                             clip_parameters,
                             nextlat_dynamics.parameters(),
                         )
-                    accelerator.clip_grad_norm_(clip_parameters, gradient_clip_norm)
-                optimizer.step()
+                    grad_norm = accelerator.clip_grad_norm_(clip_parameters, gradient_clip_norm)
+                    grad_is_finite = bool(torch.isfinite(grad_norm))
+                if grad_is_finite:
+                    optimizer.step()
+                else:
+                    skipped_bad_steps += 1
+                    print(f"[skip] non finite gradient at update {global_update_step}, total skipped {skipped_bad_steps}", flush=True)
+                    if skipped_bad_steps > 20:
+                        raise RuntimeError("More than 20 bad steps, stopping so the last milestone stays clean")
                 if scheduler is not None and accelerator.sync_gradients:
                     scheduler.step()
                 optimizer.zero_grad(set_to_none=True)
-                if accelerator.sync_gradients and tail_averager is not None:
+                if accelerator.sync_gradients and tail_averager is not None and grad_is_finite:
                     tail_averager.update(
                         accelerator.unwrap_model(model),
                         step=global_update_step + 1,

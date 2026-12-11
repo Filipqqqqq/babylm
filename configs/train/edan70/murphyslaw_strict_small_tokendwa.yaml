@@ -1,5 +1,5 @@
 run:
-  name: murphyslaw_strict_small_submission_seed42
+  name: murphyslaw_strict_small_bounded_experiment_seed42
   seed: 42
   deterministic: false
   output_root: ${BABYSTEPS_RUNS_DIR:-~/babylm-baby-steps-runs}/training
@@ -95,9 +95,13 @@ checkpointing:
     - 8
     - 9
     - 10
+    - 15
     - 20
+    - 25
     - 30
+    - 35
     - 40
+    - 45
     - 50
     - 60
     - 70
